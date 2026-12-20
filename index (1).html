@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Navidad de estudio</title>
+<meta name="theme-color" content="#e78fb3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4f8;--card:#fff;--ink:#4a3552;--mut:#8f7a99;--line:#f0d9e6;--acc:#e78fb3;--soft:#f6e9fb;--l:90%;--fl:74%;--ov:rgba(74,53,82,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1824;--card:#2a2131;--ink:#f3e6f7;--mut:#b9a5c4;--line:#413349;--acc:#f0a0c3;--soft:#352a3d;--l:30%;--fl:62%;--ov:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#1f1824;--card:#2a2131;--ink:#f3e6f7;--mut:#b9a5c4;--line:#413349;--acc:#f0a0c3;--soft:#352a3d;--l:30%;--fl:62%;--ov:rgba(0,0,0,.6)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:500 15px/1.45 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+header h1{font-size:28px}
+nav{display:flex;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:4px}
+nav button{border:0;background:none;border-radius:99px;padding:7px 14px;font-weight:700;color:var(--mut)}
+nav button.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cd{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.cd>div{flex:0 0 auto;min-width:130px;border-radius:20px;padding:10px 14px;background:hsl(var(--h) 80% var(--l));text-align:center}
+.cd b{display:block;font:600 30px/1.1 Fredoka;}
+.cd span{font-size:12px;display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mh h2{text-transform:capitalize;font-size:22px}
+.arrow{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{text-align:center;font-size:12px;color:var(--mut);font-weight:700}
+.cell{min-height:78px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:5px;text-align:left;display:flex;flex-direction:column;gap:2px;overflow:hidden;min-width:0}
+.cell.empty{border:0;background:none}
+.cell.today{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.cell.free{background:var(--soft);color:var(--mut)}
+.fr{font-size:11px}
+.ex{font-size:10px;line-height:1.15;border-radius:8px;padding:2px 4px;background:hsl(var(--h) 80% var(--l));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
+.dots u{width:9px;height:9px;border-radius:50%;background:hsl(var(--h) 70% var(--fl));opacity:.45}
+.dots u.dn{opacity:1}
+.ck{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);background:var(--card);color:transparent;flex:none;padding:0;line-height:1}
+.ck.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700}
+.pill.on{background:hsl(var(--h) 80% var(--l));border-color:transparent}
+.btn{border:0;border-radius:99px;background:var(--acc);color:#fff;padding:8px 16px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.x{border:0;background:none;color:var(--mut);font-size:20px;padding:0 6px}
+input,select{max-width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:7px 10px;min-width:0}
+input.nm{flex:1;min-width:120px}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:hsl(var(--h,330) 70% var(--fl))}
+.task{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:hsl(var(--h) 80% var(--l));margin-bottom:6px}
+.task .tl{flex:1;min-width:0}
+.tl.done{text-decoration:line-through;opacity:.6}
+.tp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tp label{display:flex;gap:5px;align-items:center;font-size:13px;white-space:nowrap}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;background:hsl(var(--h) 80% 78%);padding:0}
+.sw.on{border-color:var(--ink)}
+.mut{color:var(--mut);font-size:13px}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#modal:not(:empty){position:fixed;inset:0;background:var(--ov);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:640px){#modal:not(:empty){align-items:center}.sheet{border-radius:26px}}
+@media(max-width:560px){.wrap{padding:12px 10px 50px}header h1{font-size:23px}nav{width:100%}nav button{flex:1;padding:7px 2px;font-size:12.5px}.card{padding:12px;border-radius:18px}.cell{min-height:56px;padding:3px;border-radius:10px}.cell b{font-size:13px}.ex{font-size:0;height:6px;padding:0}.fr{font-size:9px}.grid{gap:3px}.tp input.nm{flex:1 1 100%}.row select,.row input:not([type=checkbox]){flex:1 1 100%}.sheet{padding:14px 12px calc(20px + env(safe-area-inset-bottom,0px))}.mh h2{font-size:19px}.cd>div{min-width:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>✿ Mi Navidad de estudio</h1><span class="mut" id="st"></span>
+<nav><button id="n-cal" onclick="V='cal';render()">Calendario</button><button id="n-sub" onclick="V='sub';render()">Asignaturas</button><button id="n-pro" onclick="V='pro';render()">Progreso</button><button id="n-acc" onclick="V='acc';render()">Cuenta</button></nav></header>
+<main id="app"></main>
+</div>
+<div id="modal" onclick="if(event.target.id=='modal')closeDay()"></div>
+<script src="supabase.js"></script>
+<script>
+const K='estudio-navidad-v1',HUES=[335,270,160,20,210,50],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.subjects)S={subjects:[{id:'s1',name:'Equipos de Terapia y Rehabilitación',c:0,topics:[1,2,3,4,5].map(n=>({id:'t'+n,name:'Tema '+n,notes:false,study:false}))}],exams:[],days:{},tasks:[]};
+const today=iso(new Date());let V='cal',M=new Date();M.setDate(1);let SEL=null,DAY=null,DR={am:{},pm:{}};
+
+const go=f=>{f();save();render()};
+const SB=supabase.createClient('https://akywfdpioqkqzvpebkof.supabase.co','sb_publishable_lhNUIZ7XNqDOyFp-5aJCnQ_A38mh2fR');
+let USER=null,READY=false,pushT=null,pending=false,AMSG='';
+const setST=t=>{const e=document.getElementById('st');if(e)e.textContent=t};
+function save(){S._ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+ if(USER){pending=true;clearTimeout(pushT);pushT=setTimeout(push,700);setST('Guardando…')}}
+async function push(){if(!USER)return;
+ try{const r=await SB.from('datos').upsert({user_id:USER.id,contenido:S,updated_at:new Date().toISOString()});
+  if(r.error)throw r.error;pending=false;setST('Guardado ☁')}
+ catch(e){setST('Sin conexión: se guardará luego');clearTimeout(pushT);pushT=setTimeout(push,15000)}}
+async function pull(){if(!USER||pending)return;
+ try{const r=await SB.from('datos').select('contenido').eq('user_id',USER.id).maybeSingle();
+  if(r.error)throw r.error;
+  if(!r.data){return push()}
+  const x=r.data.contenido;
+  if(x&&x.subjects&&(x._ts||0)>(S._ts||0)){
+   const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName))return;
+   S=x;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render();setST('Sincronizado ☁')}
+  else if((x._ts||0)<(S._ts||0))push();
+  else setST('Guardado ☁')}
+ catch(e){setST('Sin conexión')}}
+async function doAuth(up){const e=$('aE').value.trim(),p=$('aP').value,m=$('aM');
+ if(!e||p.length<6){m.textContent='Escribe tu correo y una contraseña de al menos 6 caracteres.';return}
+ m.textContent='Un momento…';
+ try{const r=up?await SB.auth.signUp({email:e,password:p}):await SB.auth.signInWithPassword({email:e,password:p});
+  if(r.error){m.textContent=r.error.message;return}
+  if(!r.data.session){m.textContent='Revisa tu correo para confirmar la cuenta y después pulsa Entrar.';return}
+  USER=r.data.user;render();pull()}
+ catch(x){m.textContent='No hay conexión. Inténtalo de nuevo.'}}
+async function logout(){try{await SB.auth.signOut()}catch(e){}try{localStorage.removeItem(K)}catch(e){}location.reload()}
+function auth(){return `<div class="card" style="max-width:420px;margin:30px auto"><h2>Entra para sincronizar ♡</h2><p class="mut">Usa el mismo correo en todos tus dispositivos y verás siempre tu planificación.</p>
+ <div class="row" style="flex-direction:column;align-items:stretch"><input type="email" id="aE" placeholder="Correo" autocomplete="email"><input type="password" id="aP" placeholder="Contraseña (mínimo 6)" autocomplete="current-password">
+ <button class="btn" onclick="doAuth(false)">Entrar</button><button class="btn ghost" onclick="doAuth(true)">Crear cuenta</button></div><p class="mut" id="aM"></p></div>`}
+function acc(){return `<div class="card"><h2>Mi cuenta</h2><p class="mut">${esc(USER?USER.email:'')}</p>
+ <div class="row"><button class="btn ghost" onclick="exportD()">Exportar copia</button><button class="btn ghost" onclick="$('imp').click()">Importar copia</button><button class="btn" onclick="logout()">Cerrar sesión</button></div>
+ <input type="file" id="imp" accept=".json,application/json" hidden onchange="importD(this.files[0])">
+ <p class="mut" id="am"></p><p class="mut">Tus datos se guardan en este dispositivo y se sincronizan con tu cuenta cuando hay internet.</p></div>`}
+function exportD(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mi-navidad-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function importD(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.subjects||!o.tasks||!o.exams)throw 0;S=o;save();render();$('am').textContent='Copia importada ✓'}catch(e){$('am').textContent='Ese archivo no parece una copia válida.'}};r.readAsText(f)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+addEventListener('online',()=>{pending?push():pull()});setInterval(()=>{if(!document.hidden)pull()},30000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+const sub=id=>S.subjects.find(s=>s.id==id),hue=s=>HUES[s.c%6];
+const topic=t=>{const s=sub(t.sid);return s&&s.topics.find(x=>x.id==t.tid)};
+const isDone=t=>!!(topic(t)||{})[t.type];
+const isFree=k=>!!(S.days[k]&&S.days[k].free);
+const live=()=>S.tasks.filter(t=>topic(t)&&!isFree(t.date));
+const left=d=>Math.round((new Date(d+'T00:00')-new Date(today+'T00:00'))/864e5);
+const TL={study:'Estudiar',notes:'Hacer apuntes'};
+const pct=s=>s.topics.length?Math.round(s.topics.reduce((a,t)=>a+t.notes+t.study,0)/(2*s.topics.length)*100):0;
+const bar=(p,h)=>`<div class="bar" style="--h:${h}"><i style="width:${p}%"></i></div>`;
+
+function cal(){
+ const y=M.getFullYear(),m=M.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+ const ex=S.exams.filter(e=>sub(e.sid)).sort((a,b)=>a.date.localeCompare(b.date));
+ let c='';for(let i=0;i<off;i++)c+='<div class="cell empty"></div>';
+ for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),f=isFree(k),ts=f?[]:live().filter(t=>t.date==k);
+  c+=`<button class="cell${k==today?' today':''}${f?' free':''}" onclick="openDay('${k}')" aria-label="Día ${d}"><b>${d}</b>${f?'<i class="fr">libre ♡</i>':''}${ex.filter(e=>e.date==k).map(e=>`<span class="ex" style="--h:${hue(sub(e.sid))}">✎ ${esc(sub(e.sid).name)}</span>`).join('')}<span class="dots">${ts.map(t=>`<u class="${isDone(t)?'dn':''}" style="--h:${hue(sub(t.sid))}"></u>`).join('')}</span></button>`}
+ const cd=ex.length?`<div class="cd">${ex.map(e=>{const l=left(e.date),s=sub(e.sid);return `<div style="--h:${hue(s)}"><b>${l<0?'✓':l==0?'¡Hoy!':l}</b><span>${l<0?'examen hecho':l==1?'día restante':l>0?'días restantes':'a por ello'}</span><span>${esc(s.name)}</span></div>`}).join('')}</div>`:'<div class="card mut">Añade tus exámenes abajo para ver la cuenta atrás ♡</div>';
+ return cd+`<div class="card"><div class="mh"><button class="arrow" onclick="mv(-1)" aria-label="Mes anterior">‹</button><h2>${MES[m]} ${y}</h2><button class="arrow" onclick="mv(1)" aria-label="Mes siguiente">›</button></div>
+ <div class="grid">${['L','M','X','J','V','S','D'].map(w=>`<div class="wd">${w}</div>`).join('')}${c}</div>
+ <p class="mut">Pulsa un día para planificarlo. Los puntos son tus tareas; se rellenan al marcarlas como hechas.</p></div>
+ <div class="card"><h3>Mis exámenes</h3>${ex.map(e=>`<div class="tp" style="--h:${hue(sub(e.sid))}"><span class="pill on" style="flex:1">${esc(sub(e.sid).name)}</span><input type="date" value="${e.date}" onchange="go(()=>{S.exams.find(x=>x.id=='${e.id}').date=this.value||'${e.date}'})"><button class="x" aria-label="Eliminar examen" onclick="go(()=>{S.exams=S.exams.filter(x=>x.id!='${e.id}')})">×</button></div>`).join('')}
+ <div class="row" style="margin-top:10px"><select id="exS">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><input type="date" id="exD" value="${today}"><button class="btn" onclick="addEx()">Añadir examen</button></div></div>`}
+function mv(d){M=new Date(M.getFullYear(),M.getMonth()+d,1);render()}
+function addEx(){const s=$('exS').value,d=$('exD').value;if(s&&d)go(()=>S.exams.push({id:uid(),sid:s,date:d}))}
+const $=id=>document.getElementById(id);
+
+function subs(){
+ if(!sub(SEL))SEL=S.subjects[0]&&S.subjects[0].id;const s=sub(SEL);
+ let h=`<div class="row" style="margin-bottom:12px">${S.subjects.map(x=>`<button class="pill${x.id==SEL?' on':''}" style="--h:${hue(x)}" onclick="SEL='${x.id}';render()">${esc(x.name)}</button>`).join('')}</div>
+ <div class="card row"><input class="nm" id="newS" placeholder="Nombre de la nueva asignatura"><button class="btn" onclick="addS()">Añadir asignatura</button></div>`;
+ if(!s)return h+'<p class="mut">Aún no tienes asignaturas. Crea la primera ✿</p>';
+ const fin=s.topics.filter(t=>t.notes&&t.study).length;
+ return h+`<div class="card" style="--h:${hue(s)}"><div class="row"><input class="nm" value="${esc(s.name)}" oninput="s_('${s.id}').name=this.value;save()" onchange="render()" aria-label="Nombre de la asignatura"><button class="btn ghost" onclick="go(()=>delS('${s.id}'))">Eliminar</button></div>
+ <div class="row" style="margin:10px 0">${HUES.map((hh,i)=>`<button class="sw${s.c%6==i?' on':''}" style="--h:${hh}" aria-label="Color ${i+1}" onclick="go(()=>s_('${s.id}').c=${i})"></button>`).join('')}</div>
+ ${bar(pct(s),hue(s))}<p class="mut">${pct(s)}% · ${fin} de ${s.topics.length} temas terminados (apuntes y estudio) · ${s.topics.length-fin} pendientes</p>
+ ${s.topics.map(t=>`<div class="tp"><input class="nm" value="${esc(t.name)}" oninput="s_('${s.id}').topics.find(x=>x.id=='${t.id}').name=this.value;save()" onchange="render()" aria-label="Nombre del tema">
+  <label><button class="ck${t.notes?' on':''}" onclick="go(()=>s_('${s.id}').topics.find(x=>x.id=='${t.id}').notes=!${t.notes})">✓</button>Apuntes</label>
+  <label><button class="ck${t.study?' on':''}" onclick="go(()=>s_('${s.id}').topics.find(x=>x.id=='${t.id}').study=!${t.study})">✓</button>Estudiado</label>
+  <button class="x" aria-label="Eliminar tema" onclick="go(()=>delT('${s.id}','${t.id}'))">×</button></div>`).join('')}
+ <div class="row" style="margin-top:12px"><input class="nm" id="newT" placeholder="Nuevo tema"><button class="btn" onclick="addT()">Añadir tema</button></div>
+ <div class="row" style="margin-top:8px"><input type="number" id="nT" min="1" max="60" value="5" style="width:80px" aria-label="Cantidad"><button class="btn ghost" onclick="addN()">Crear varios temas (Tema 1, Tema 2…)</button></div></div>`}
+const s_=id=>sub(id);
+function addS(){const v=$('newS').value.trim();if(!v)return;go(()=>{const s={id:uid(),name:v,c:S.subjects.length,topics:[]};S.subjects.push(s);SEL=s.id})}
+function delS(id){S.subjects=S.subjects.filter(s=>s.id!=id);S.exams=S.exams.filter(e=>e.sid!=id);S.tasks=S.tasks.filter(t=>t.sid!=id)}
+function delT(sid,tid){const s=sub(sid);s.topics=s.topics.filter(t=>t.id!=tid);S.tasks=S.tasks.filter(t=>!(t.sid==sid&&t.tid==tid))}
+function addT(){const v=$('newT').value.trim();if(v)go(()=>sub(SEL).topics.push({id:uid(),name:v,notes:false,study:false}))}
+function addN(){const n=Math.min(60,+$('nT').value||0);go(()=>{const s=sub(SEL);for(let i=0;i<n;i++)s.topics.push({id:uid(),name:'Tema '+(s.topics.length+1),notes:false,study:false})})}
+
+function pro(){
+ const L=live(),d=L.filter(isDone).length,all=S.subjects.reduce((a,s)=>a+2*s.topics.length,0),got=S.subjects.reduce((a,s)=>a+s.topics.reduce((b,t)=>b+t.notes+t.study,0),0),g=all?Math.round(got/all*100):0;
+ return `<div class="card"><h2>Preparación global: ${g}%</h2>${bar(g,330)}<p class="mut">Tareas planificadas: ${d} hechas · ${L.length-d} pendientes</p></div>
+ <div class="g2">${S.subjects.map(s=>{const f=s.topics.filter(t=>t.notes&&t.study).length,ts=live().filter(t=>t.sid==s.id),td=ts.filter(isDone).length;return `<div class="card" style="--h:${hue(s)};background:hsl(${hue(s)} 80% var(--l))"><h3>${esc(s.name)}</h3><h2 style="margin:6px 0">${pct(s)}%</h2>${bar(pct(s),hue(s))}<p>${f} temas terminados · ${s.topics.length-f} pendientes<br>Apuntes: ${s.topics.filter(t=>t.notes).length}/${s.topics.length} · Estudio: ${s.topics.filter(t=>t.study).length}/${s.topics.length}<br>Tareas: ${td} hechas · ${ts.length-td} pendientes</p></div>`}).join('')||'<p class="mut">Crea asignaturas para ver tu progreso.</p>'}</div>`}
+
+function openDay(k){DAY=k;DR={am:{},pm:{}};render()}
+function closeDay(){DAY=null;render()}
+function dayM(){
+ if(!DAY)return '';const k=DAY,f=isFree(k),dt=new Date(k+'T00:00'),ex=S.exams.filter(e=>e.date==k&&sub(e.sid));
+ const blk=(b,lab)=>{const d=DR[b],s=sub(d.sid),ts=S.tasks.filter(t=>t.date==k&&t.block==b&&topic(t));
+  return `<div class="card"><h3>${lab}</h3>${ts.map(t=>{const x=isDone(t);return `<div class="task" style="--h:${hue(sub(t.sid))}"><button class="ck${x?' on':''}" aria-label="Hecho" onclick="go(()=>tog('${t.id}'))">✓</button><span class="tl${x?' done':''}"><b>${esc(sub(t.sid).name)}</b><br>${esc(topic(t).name)} · ${TL[t.type]}</span><button class="x" aria-label="Quitar tarea" onclick="go(()=>S.tasks=S.tasks.filter(z=>z.id!='${t.id}'))">×</button></div>`}).join('')||'<p class="mut">Sin tareas todavía.</p>'}
+  <div class="row"><select onchange="DR.${b}={sid:this.value};render()" aria-label="Asignatura"><option value="">Asignatura</option>${S.subjects.map(x=>`<option value="${x.id}"${x.id==d.sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
+  <select onchange="DR.${b}.tid=this.value" aria-label="Tema"><option value="">Tema</option>${s?s.topics.map(t=>`<option value="${t.id}"${t.id==d.tid?' selected':''}>${esc(t.name)}</option>`).join(''):''}</select>
+  <select onchange="DR.${b}.type=this.value" aria-label="Actividad"><option value="study"${d.type!='notes'?' selected':''}>Estudiar</option><option value="notes"${d.type=='notes'?' selected':''}>Hacer apuntes</option></select>
+  <button class="btn" onclick="addTask('${b}')">Añadir</button></div>${d.err?`<p class="mut">${d.err}</p>`:''}</div>`};
+ return `<div class="sheet"><div class="mh"><h2 style="text-transform:capitalize">${dt.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</h2><button class="arrow" onclick="closeDay()" aria-label="Cerrar">×</button></div>
+ ${ex.map(e=>`<p class="pill on" style="--h:${hue(sub(e.sid))}">✎ Examen de ${esc(sub(e.sid).name)}</p>`).join('')}
+ <button class="btn ${f?'':'ghost'}" style="margin-bottom:12px" onclick="go(()=>{S.days['${k}']={free:${!f}}})">${f?'Quitar día libre':'Marcar como día libre ♡'}</button>
+ ${f?'<div class="card mut">Día libre: hoy no se estudia ✿</div>':blk('am','Mañana')+blk('pm','Tarde')}</div>`}
+function tog(id){const t=S.tasks.find(x=>x.id==id),p=topic(t);if(p)p[t.type]=!p[t.type]}
+function addTask(b){const d=DR[b];if(!d.sid||!d.tid){d.err='Elige asignatura y tema.';return render()}
+ const type=d.type||'study';
+ if(S.tasks.some(t=>t.date==DAY&&t.block==b&&t.sid==d.sid&&t.tid==d.tid&&t.type==type)){d.err='Esa tarea ya está en este bloque.';return render()}
+ go(()=>{S.tasks.push({id:uid(),date:DAY,block:b,sid:d.sid,tid:d.tid,type});DR[b]={sid:d.sid}})}
+
+function render(){
+ const sc=$('modal').firstElementChild?$('modal').firstElementChild.scrollTop:0;
+ ['cal','sub','pro','acc'].forEach(v=>$('n-'+v).classList.toggle('on',V==v));
+ $('app').innerHTML=!READY?'<p class="mut">Cargando…</p>':!USER?auth():V=='cal'?cal():V=='sub'?subs():V=='pro'?pro():acc();
+ $('modal').innerHTML=dayM();if($('modal').firstElementChild)$('modal').firstElementChild.scrollTop=sc}
+render();
+(async()=>{try{const r=await SB.auth.getSession();USER=r.data.session?r.data.session.user:null}catch(e){}READY=true;render();if(USER)pull()})();
+</script>
+</body>
+</html>
