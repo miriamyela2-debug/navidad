@@ -69,7 +69,38 @@ input.nm{flex:1;min-width:120px}
 #modal:not(:empty){position:fixed;inset:0;background:var(--ov);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .sheet{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 @media(min-width:640px){#modal:not(:empty){align-items:center}.sheet{border-radius:26px}}
-@media(max-width:560px){.wrap{padding:12px 10px 50px}header h1{font-size:23px}nav{width:100%}nav button{flex:1;padding:7px 2px;font-size:12.5px}.card{padding:12px;border-radius:18px}.cell{min-height:56px;padding:3px;border-radius:10px}.cell b{font-size:13px}.ex{font-size:0;height:6px;padding:0}.fr{font-size:9px}.grid{gap:3px}.tp input.nm{flex:1 1 100%}.row select,.row input:not([type=checkbox]){flex:1 1 100%}.sheet{padding:14px 12px calc(20px + env(safe-area-inset-bottom,0px))}.mh h2{font-size:19px}.cd>div{min-width:110px}}
+@media(max-width:560px){.wrap{padding:12px 10px 50px}header h1{font-size:23px}nav{width:100%}nav button{flex:1;padding:7px 2px;font-size:12.5px}.card{padding:12px;border-radius:18px}.cell{min-height:56px;padding:3px;border-radius:10px}.cell b{font-size:13px}.ex{font-size:10px;padding:1px 2px}.fr{font-size:9px}.grid{gap:3px}.tp input.nm{flex:1 1 100%}.row select,.row input:not([type=checkbox]){flex:1 1 100%}.sheet{padding:14px 12px calc(20px + env(safe-area-inset-bottom,0px))}.mh h2{font-size:19px}.cd>div{min-width:110px}}
+
+:root{--xl:82%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--xl:36%}}
+:root[data-theme="dark"]{--xl:36%}
+#cc{touch-action:pan-y;overscroll-behavior-x:none;user-select:none;-webkit-user-select:none}
+.sl{animation:sl .25s ease}.sr{animation:sr .25s ease}
+@keyframes sl{from{transform:translateX(28px);opacity:0}}
+@keyframes sr{from{transform:translateX(-28px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sl,.sr{animation:none}}
+.cell.exam{background:hsl(var(--h) 85% var(--xl));border:2px solid hsl(var(--h) 60% 58%)}
+.ex{font:600 11px/1.2 Fredoka,sans-serif;font-size:11px;text-align:center;border-radius:8px;padding:2px 4px;background:hsl(var(--h) 60% 45%);color:#fff;letter-spacing:.3px}
+.dots u.hf{opacity:1;background:linear-gradient(90deg,hsl(var(--h) 70% var(--fl)) 50%,var(--soft) 50%);box-shadow:0 0 0 1.5px hsl(var(--h) 70% var(--fl)) inset}
+.ini{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:36px;padding:0 6px;border-radius:12px;background:hsl(var(--h) 60% 45%);color:#fff;font:600 13px Fredoka,sans-serif;flex:none}
+.xr,.xcard{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:14px;background:hsl(var(--h) 80% var(--l));margin-bottom:6px}
+.xcard{padding:10px;border-radius:16px;margin-bottom:10px}
+.xm{flex:1;min-width:0}
+.xm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.xs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dt{padding:1px 6px;font-size:12.5px;border-radius:8px;background:transparent}
+.cdb{font-size:12.5px;font-weight:700}
+.add{border:1.5px dashed var(--line);background:none;color:var(--mut);border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px}
+.fm{background:var(--soft);border-radius:16px;padding:10px;margin-top:8px}
+.seg{display:flex;border-radius:99px;background:var(--card);overflow:hidden;flex:none}
+.seg button{border:0;background:none;width:30px;height:30px;font-size:15px;color:var(--mut);padding:0}
+.seg .pend.on{background:var(--soft);color:var(--ink)}
+.seg .half.on{background:hsl(45 95% 70%);color:#5a4300}
+.seg .done.on{background:var(--acc);color:#fff}
+.tl em{font-style:normal;color:hsl(35 85% 42%);font-weight:700}
+.stb{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+.stb.half{background:hsl(45 90% var(--l));border-color:hsl(45 80% 60%)}
+.stb.done{background:var(--acc);color:#fff;border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -87,7 +118,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.subjects)S={subjects:[{id:'s1',name:'Equipos de Terapia y Rehabilitación',c:0,topics:[1,2,3,4,5].map(n=>({id:'t'+n,name:'Tema '+n,notes:false,study:false}))}],exams:[],days:{},tasks:[]};
-const today=iso(new Date());let V='cal',M=new Date();M.setDate(1);let SEL=null,DAY=null,DR={am:{},pm:{}};
+const today=iso(new Date());let V='cal',M=new Date();M.setDate(1);let SEL=null,DAY=null,DR={am:{},pm:{}},EXF=false,ANIM='';
 
 const go=f=>{f();save();render()};
 const SB=supabase.createClient('https://akywfdpioqkqzvpebkof.supabase.co','sb_publishable_lhNUIZ7XNqDOyFp-5aJCnQ_A38mh2fR');
@@ -130,11 +161,26 @@ function exportD(){const b=new Blob([JSON.stringify(S)],{type:'application/json'
 function importD(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.subjects||!o.tasks||!o.exams)throw 0;S=o;save();render();$('am').textContent='Copia importada ✓'}catch(e){$('am').textContent='Ese archivo no parece una copia válida.'}};r.readAsText(f)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 addEventListener('online',()=>{pending?push():pull()});setInterval(()=>{if(!document.hidden)pull()},30000);
+
+let tx=0,ty=0,md=false,sup=0,wLast=0;
+const inCal=e=>e.target&&e.target.closest&&e.target.closest('#cc');
+const horiz=(dx,dy,min)=>Math.abs(dx)>min&&Math.abs(dx)>Math.abs(dy)*1.5;
+document.addEventListener('touchstart',e=>{if(inCal(e)){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',e=>{if(!inCal(e))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(horiz(dx,dy,50)){sup=Date.now();mv(dx<0?1:-1)}},{passive:true});
+document.addEventListener('mousedown',e=>{if(e.button==0&&inCal(e)){md=true;tx=e.clientX;ty=e.clientY}});
+document.addEventListener('mouseup',e=>{if(!md)return;md=false;const dx=e.clientX-tx,dy=e.clientY-ty;if(horiz(dx,dy,80)){sup=Date.now();mv(dx<0?1:-1)}});
+document.addEventListener('click',e=>{if(sup&&Date.now()-sup<400){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('wheel',e=>{if(!inCal(e)||!horiz(e.deltaX,e.deltaY,0.01))return;e.preventDefault();const n=Date.now(),fresh=n-wLast>220;wLast=n;if(fresh&&Math.abs(e.deltaX)>4)mv(e.deltaX>0?1:-1)},{passive:false});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 const sub=id=>S.subjects.find(s=>s.id==id),hue=s=>HUES[s.c%6];
 const topic=t=>{const s=sub(t.sid);return s&&s.topics.find(x=>x.id==t.tid)};
 const isDone=t=>!!(topic(t)||{})[t.type];
+const stOf=t=>{const p=topic(t)||{};return p[t.type]?'done':p[t.type+'H']?'half':'pend'};
+const setTS=(p,k,q)=>{p[k]=q=='done';p[k+'H']=q=='half'};
+const setS=(id,q)=>{const t=S.tasks.find(x=>x.id==id),p=t&&topic(t);if(p)setTS(p,t.type,q)};
+const cyc=(sid,tid,k)=>go(()=>{const p=sub(sid).topics.find(x=>x.id==tid);setTS(p,k,p[k]?'pend':p[k+'H']?'done':'half')});
+const ini=n=>{const w=n.split(/\s+/).filter(x=>x&&!/^(de|del|la|las|el|los|y|e|en|a|para|por|con|o|u)$/i.test(x));if(!w.length)return n.slice(0,3).toUpperCase();return (w.length==1?w[0].slice(0,3):w.map(x=>x[0]).join('').slice(0,4)).toUpperCase()};
 const isFree=k=>!!(S.days[k]&&S.days[k].free);
 const live=()=>S.tasks.filter(t=>topic(t)&&!isFree(t.date));
 const left=d=>Math.round((new Date(d+'T00:00')-new Date(today+'T00:00'))/864e5);
@@ -143,19 +189,21 @@ const pct=s=>s.topics.length?Math.round(s.topics.reduce((a,t)=>a+t.notes+t.study
 const bar=(p,h)=>`<div class="bar" style="--h:${h}"><i style="width:${p}%"></i></div>`;
 
 function cal(){
+ const an=ANIM;ANIM='';
  const y=M.getFullYear(),m=M.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
  const ex=S.exams.filter(e=>sub(e.sid)).sort((a,b)=>a.date.localeCompare(b.date));
  let c='';for(let i=0;i<off;i++)c+='<div class="cell empty"></div>';
- for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),f=isFree(k),ts=f?[]:live().filter(t=>t.date==k);
-  c+=`<button class="cell${k==today?' today':''}${f?' free':''}" onclick="openDay('${k}')" aria-label="Día ${d}"><b>${d}</b>${f?'<i class="fr">libre ♡</i>':''}${ex.filter(e=>e.date==k).map(e=>`<span class="ex" style="--h:${hue(sub(e.sid))}">✎ ${esc(sub(e.sid).name)}</span>`).join('')}<span class="dots">${ts.map(t=>`<u class="${isDone(t)?'dn':''}" style="--h:${hue(sub(t.sid))}"></u>`).join('')}</span></button>`}
+ for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),f=isFree(k),ts=f?[]:live().filter(t=>t.date==k),xs=ex.filter(e=>e.date==k);
+  c+=`<button class="cell${k==today?' today':''}${f?' free':''}${xs.length?' exam':''}" ${xs.length?`style="--h:${hue(sub(xs[0].sid))}"`:''} onclick="openDay('${k}')" aria-label="Día ${d}"><b>${d}</b>${f?'<i class="fr">libre ♡</i>':''}${xs.map(e=>`<span class="ex" style="--h:${hue(sub(e.sid))}">${esc(ini(sub(e.sid).name))}</span>`).join('')}<span class="dots">${ts.map(t=>`<u class="${{done:'dn',half:'hf',pend:''}[stOf(t)]}" style="--h:${hue(sub(t.sid))}"></u>`).join('')}</span></button>`}
  const cd=ex.length?`<div class="cd">${ex.map(e=>{const l=left(e.date),s=sub(e.sid);return `<div style="--h:${hue(s)}"><b>${l<0?'✓':l==0?'¡Hoy!':l}</b><span>${l<0?'examen hecho':l==1?'día restante':l>0?'días restantes':'a por ello'}</span><span>${esc(s.name)}</span></div>`}).join('')}</div>`:'<div class="card mut">Añade tus exámenes abajo para ver la cuenta atrás ♡</div>';
- return cd+`<div class="card"><div class="mh"><button class="arrow" onclick="mv(-1)" aria-label="Mes anterior">‹</button><h2>${MES[m]} ${y}</h2><button class="arrow" onclick="mv(1)" aria-label="Mes siguiente">›</button></div>
- <div class="grid">${['L','M','X','J','V','S','D'].map(w=>`<div class="wd">${w}</div>`).join('')}${c}</div>
- <p class="mut">Pulsa un día para planificarlo. Los puntos son tus tareas; se rellenan al marcarlas como hechas.</p></div>
- <div class="card"><h3>Mis exámenes</h3>${ex.map(e=>`<div class="tp" style="--h:${hue(sub(e.sid))}"><span class="pill on" style="flex:1">${esc(sub(e.sid).name)}</span><input type="date" value="${e.date}" onchange="go(()=>{S.exams.find(x=>x.id=='${e.id}').date=this.value||'${e.date}'})"><button class="x" aria-label="Eliminar examen" onclick="go(()=>{S.exams=S.exams.filter(x=>x.id!='${e.id}')})">×</button></div>`).join('')}
- <div class="row" style="margin-top:10px"><select id="exS">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><input type="date" id="exD" value="${today}"><button class="btn" onclick="addEx()">Añadir examen</button></div></div>`}
-function mv(d){M=new Date(M.getFullYear(),M.getMonth()+d,1);render()}
-function addEx(){const s=$('exS').value,d=$('exD').value;if(s&&d)go(()=>S.exams.push({id:uid(),sid:s,date:d}))}
+ return cd+`<div class="card" id="cc"><div class="mh"><button class="arrow" onclick="mv(-1)" aria-label="Mes anterior">‹</button><h2>${MES[m]} ${y}</h2><button class="arrow" onclick="mv(1)" aria-label="Mes siguiente">›</button></div>
+ <div class="grid ${an}">${['L','M','X','J','V','S','D'].map(w=>`<div class="wd">${w}</div>`).join('')}${c}</div>
+ <p class="mut">Desliza para cambiar de mes. Pulsa un día para planificarlo.</p></div>
+ <div class="card"><div class="mh" style="margin-bottom:6px"><h3>Mis exámenes</h3><button class="add" onclick="EXF=!EXF;render()">${EXF?'Cerrar':'+ Añadir examen'}</button></div>
+ ${ex.map(e=>{const s=sub(e.sid),l=left(e.date);return `<div class="xr" style="--h:${hue(s)}"><span class="ini">${esc(ini(s.name))}</span><div class="xm"><b>${esc(s.name)}</b><div class="xs"><input type="date" class="dt" value="${e.date}" aria-label="Fecha del examen" onchange="go(()=>{S.exams.find(x=>x.id=='${e.id}').date=this.value||'${e.date}'})"><span class="cdb">${l<0?'hecho ✓':l==0?'¡hoy!':l+(l==1?' día':' días')}</span></div></div><button class="x" aria-label="Eliminar examen" onclick="go(()=>{S.exams=S.exams.filter(x=>x.id!='${e.id}')})">×</button></div>`}).join('')||'<p class="mut">Aún no hay exámenes.</p>'}
+ ${EXF?`<div class="fm"><div class="row"><select id="exS">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><input type="date" id="exD" value="${today}"><button class="btn" onclick="addEx()">Guardar examen</button></div></div>`:''}</div>`}
+function mv(d){ANIM=d>0?'sl':'sr';M=new Date(M.getFullYear(),M.getMonth()+d,1);render()}
+function addEx(){const s=$('exS').value,d=$('exD').value;if(s&&d)go(()=>{S.exams.push({id:uid(),sid:s,date:d});EXF=false})}
 const $=id=>document.getElementById(id);
 
 function subs(){
@@ -166,11 +214,11 @@ function subs(){
  const fin=s.topics.filter(t=>t.notes&&t.study).length;
  return h+`<div class="card" style="--h:${hue(s)}"><div class="row"><input class="nm" value="${esc(s.name)}" oninput="s_('${s.id}').name=this.value;save()" onchange="render()" aria-label="Nombre de la asignatura"><button class="btn ghost" onclick="go(()=>delS('${s.id}'))">Eliminar</button></div>
  <div class="row" style="margin:10px 0">${HUES.map((hh,i)=>`<button class="sw${s.c%6==i?' on':''}" style="--h:${hh}" aria-label="Color ${i+1}" onclick="go(()=>s_('${s.id}').c=${i})"></button>`).join('')}</div>
- ${bar(pct(s),hue(s))}<p class="mut">${pct(s)}% · ${fin} de ${s.topics.length} temas terminados (apuntes y estudio) · ${s.topics.length-fin} pendientes</p>
+ ${bar(pct(s),hue(s))}<p class="mut">${pct(s)}% · ${fin} de ${s.topics.length} temas terminados (apuntes y estudio) · ${s.topics.length-fin} pendientes · ${s.topics.reduce((a,t)=>a+!!t.notesH+!!t.studyH,0)} actividades a medias</p>
  ${s.topics.map(t=>`<div class="tp"><input class="nm" value="${esc(t.name)}" oninput="s_('${s.id}').topics.find(x=>x.id=='${t.id}').name=this.value;save()" onchange="render()" aria-label="Nombre del tema">
-  <label><button class="ck${t.notes?' on':''}" onclick="go(()=>s_('${s.id}').topics.find(x=>x.id=='${t.id}').notes=!${t.notes})">✓</button>Apuntes</label>
-  <label><button class="ck${t.study?' on':''}" onclick="go(()=>s_('${s.id}').topics.find(x=>x.id=='${t.id}').study=!${t.study})">✓</button>Estudiado</label>
+  ${['notes','study'].map(k=>{const q=t[k]?'done':t[k+'H']?'half':'pend';return `<button class="stb ${q}" onclick="cyc('${s.id}','${t.id}','${k}')" aria-label="${k=='notes'?'Apuntes':'Estudio'}: ${q=='done'?'hecho':q=='half'?'a medias':'pendiente'}">${q=='done'?'✓':q=='half'?'◐':'○'} ${k=='notes'?'Apuntes':'Estudiado'}</button>`}).join('')}
   <button class="x" aria-label="Eliminar tema" onclick="go(()=>delT('${s.id}','${t.id}'))">×</button></div>`).join('')}
+ <p class="mut">Toca para cambiar: ○ pendiente → ◐ a medias → ✓ hecho.</p>
  <div class="row" style="margin-top:12px"><input class="nm" id="newT" placeholder="Nuevo tema"><button class="btn" onclick="addT()">Añadir tema</button></div>
  <div class="row" style="margin-top:8px"><input type="number" id="nT" min="1" max="60" value="5" style="width:80px" aria-label="Cantidad"><button class="btn ghost" onclick="addN()">Crear varios temas (Tema 1, Tema 2…)</button></div></div>`}
 const s_=id=>sub(id);
@@ -181,30 +229,30 @@ function addT(){const v=$('newT').value.trim();if(v)go(()=>sub(SEL).topics.push(
 function addN(){const n=Math.min(60,+$('nT').value||0);go(()=>{const s=sub(SEL);for(let i=0;i<n;i++)s.topics.push({id:uid(),name:'Tema '+(s.topics.length+1),notes:false,study:false})})}
 
 function pro(){
- const L=live(),d=L.filter(isDone).length,all=S.subjects.reduce((a,s)=>a+2*s.topics.length,0),got=S.subjects.reduce((a,s)=>a+s.topics.reduce((b,t)=>b+t.notes+t.study,0),0),g=all?Math.round(got/all*100):0;
- return `<div class="card"><h2>Preparación global: ${g}%</h2>${bar(g,330)}<p class="mut">Tareas planificadas: ${d} hechas · ${L.length-d} pendientes</p></div>
- <div class="g2">${S.subjects.map(s=>{const f=s.topics.filter(t=>t.notes&&t.study).length,ts=live().filter(t=>t.sid==s.id),td=ts.filter(isDone).length;return `<div class="card" style="--h:${hue(s)};background:hsl(${hue(s)} 80% var(--l))"><h3>${esc(s.name)}</h3><h2 style="margin:6px 0">${pct(s)}%</h2>${bar(pct(s),hue(s))}<p>${f} temas terminados · ${s.topics.length-f} pendientes<br>Apuntes: ${s.topics.filter(t=>t.notes).length}/${s.topics.length} · Estudio: ${s.topics.filter(t=>t.study).length}/${s.topics.length}<br>Tareas: ${td} hechas · ${ts.length-td} pendientes</p></div>`}).join('')||'<p class="mut">Crea asignaturas para ver tu progreso.</p>'}</div>`}
+ const L=live(),d=L.filter(isDone).length,hf=L.filter(t=>stOf(t)=='half').length,all=S.subjects.reduce((a,s)=>a+2*s.topics.length,0),got=S.subjects.reduce((a,s)=>a+s.topics.reduce((b,t)=>b+t.notes+t.study,0),0),g=all?Math.round(got/all*100):0;
+ return `<div class="card"><h2>Preparación global: ${g}%</h2>${bar(g,330)}<p class="mut">Tareas planificadas: ${d} hechas · ${hf} a medias · ${L.length-d-hf} pendientes</p></div>
+ <div class="g2">${S.subjects.map(s=>{const f=s.topics.filter(t=>t.notes&&t.study).length,ts=live().filter(t=>t.sid==s.id),td=ts.filter(isDone).length,th=ts.filter(t=>stOf(t)=='half').length;return `<div class="card" style="--h:${hue(s)};background:hsl(${hue(s)} 80% var(--l))"><h3>${esc(s.name)}</h3><h2 style="margin:6px 0">${pct(s)}%</h2>${bar(pct(s),hue(s))}<p>${f} temas terminados · ${s.topics.length-f} pendientes<br>Apuntes: ${s.topics.filter(t=>t.notes).length}/${s.topics.length} · Estudio: ${s.topics.filter(t=>t.study).length}/${s.topics.length}<br>Tareas: ${td} hechas · ${th} a medias · ${ts.length-td-th} pendientes</p></div>`}).join('')||'<p class="mut">Crea asignaturas para ver tu progreso.</p>'}</div>`}
 
 function openDay(k){DAY=k;DR={am:{},pm:{}};render()}
 function closeDay(){DAY=null;render()}
 function dayM(){
  if(!DAY)return '';const k=DAY,f=isFree(k),dt=new Date(k+'T00:00'),ex=S.exams.filter(e=>e.date==k&&sub(e.sid));
+ const seg=(t,q)=>`<div class="seg" role="group">${[['pend','○','Pendiente'],['half','◐','A medias'],['done','✓','Hecho']].map(a=>`<button class="${a[0]}${q==a[0]?' on':''}" aria-label="${a[2]}" title="${a[2]}" onclick="go(()=>setS('${t.id}','${a[0]}'))">${a[1]}</button>`).join('')}</div>`;
  const blk=(b,lab)=>{const d=DR[b],s=sub(d.sid),ts=S.tasks.filter(t=>t.date==k&&t.block==b&&topic(t));
-  return `<div class="card"><h3>${lab}</h3>${ts.map(t=>{const x=isDone(t);return `<div class="task" style="--h:${hue(sub(t.sid))}"><button class="ck${x?' on':''}" aria-label="Hecho" onclick="go(()=>tog('${t.id}'))">✓</button><span class="tl${x?' done':''}"><b>${esc(sub(t.sid).name)}</b><br>${esc(topic(t).name)} · ${TL[t.type]}</span><button class="x" aria-label="Quitar tarea" onclick="go(()=>S.tasks=S.tasks.filter(z=>z.id!='${t.id}'))">×</button></div>`}).join('')||'<p class="mut">Sin tareas todavía.</p>'}
-  <div class="row"><select onchange="DR.${b}={sid:this.value};render()" aria-label="Asignatura"><option value="">Asignatura</option>${S.subjects.map(x=>`<option value="${x.id}"${x.id==d.sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
+  return `<div class="card"><div class="mh" style="margin-bottom:8px"><h3>${lab}</h3>${d.open?'':`<button class="add" onclick="DR.${b}={open:1};render()">+ Añadir tarea</button>`}</div>
+  ${ts.map(t=>{const q=stOf(t);return `<div class="task" style="--h:${hue(sub(t.sid))}"><span class="tl${q=='done'?' done':''}"><b>${esc(sub(t.sid).name)}</b><br>${esc(topic(t).name)} · ${TL[t.type]}${q=='half'?' · <em>a medias</em>':''}</span>${seg(t,q)}<button class="x" aria-label="Quitar tarea" onclick="go(()=>S.tasks=S.tasks.filter(z=>z.id!='${t.id}'))">×</button></div>`}).join('')||(d.open?'':'<p class="mut">Nada programado.</p>')}
+  ${d.open?`<div class="fm"><div class="row"><select onchange="DR.${b}={open:1,sid:this.value};render()" aria-label="Asignatura"><option value="">Asignatura</option>${S.subjects.map(x=>`<option value="${x.id}"${x.id==d.sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
   <select onchange="DR.${b}.tid=this.value" aria-label="Tema"><option value="">Tema</option>${s?s.topics.map(t=>`<option value="${t.id}"${t.id==d.tid?' selected':''}>${esc(t.name)}</option>`).join(''):''}</select>
   <select onchange="DR.${b}.type=this.value" aria-label="Actividad"><option value="study"${d.type!='notes'?' selected':''}>Estudiar</option><option value="notes"${d.type=='notes'?' selected':''}>Hacer apuntes</option></select>
-  <button class="btn" onclick="addTask('${b}')">Añadir</button></div>${d.err?`<p class="mut">${d.err}</p>`:''}</div>`};
+  <button class="btn" onclick="addTask('${b}')">Guardar</button><button class="btn ghost" onclick="DR.${b}={};render()">Cancelar</button></div>${d.err?`<p class="mut">${d.err}</p>`:''}</div>`:''}</div>`};
  return `<div class="sheet"><div class="mh"><h2 style="text-transform:capitalize">${dt.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</h2><button class="arrow" onclick="closeDay()" aria-label="Cerrar">×</button></div>
- ${ex.map(e=>`<p class="pill on" style="--h:${hue(sub(e.sid))}">✎ Examen de ${esc(sub(e.sid).name)}</p>`).join('')}
+ ${ex.map(e=>{const s=sub(e.sid),l=left(k),fn=s.topics.filter(t=>t.notes&&t.study).length;return `<div class="xcard" style="--h:${hue(s)}"><span class="ini">${esc(ini(s.name))}</span><div><b>Examen: ${esc(s.name)}</b><br><span>${l<0?'Examen ya realizado':l==0?'¡Es hoy!':'Faltan '+l+(l==1?' día':' días')} · ${pct(s)}% preparado · ${fn}/${s.topics.length} temas terminados</span></div></div>`}).join('')}
  <button class="btn ${f?'':'ghost'}" style="margin-bottom:12px" onclick="go(()=>{S.days['${k}']={free:${!f}}})">${f?'Quitar día libre':'Marcar como día libre ♡'}</button>
  ${f?'<div class="card mut">Día libre: hoy no se estudia ✿</div>':blk('am','Mañana')+blk('pm','Tarde')}</div>`}
-function tog(id){const t=S.tasks.find(x=>x.id==id),p=topic(t);if(p)p[t.type]=!p[t.type]}
 function addTask(b){const d=DR[b];if(!d.sid||!d.tid){d.err='Elige asignatura y tema.';return render()}
  const type=d.type||'study';
  if(S.tasks.some(t=>t.date==DAY&&t.block==b&&t.sid==d.sid&&t.tid==d.tid&&t.type==type)){d.err='Esa tarea ya está en este bloque.';return render()}
- go(()=>{S.tasks.push({id:uid(),date:DAY,block:b,sid:d.sid,tid:d.tid,type});DR[b]={sid:d.sid}})}
-
+ go(()=>{S.tasks.push({id:uid(),date:DAY,block:b,sid:d.sid,tid:d.tid,type});DR[b]={}})}
 function render(){
  const sc=$('modal').firstElementChild?$('modal').firstElementChild.scrollTop:0;
  ['cal','sub','pro','acc'].forEach(v=>$('n-'+v).classList.toggle('on',V==v));
