@@ -171,18 +171,10 @@ nav button{flex:none;white-space:nowrap}
 .tb.cl.md{box-shadow:0 0 0 2px hsl(40 90% 60%) inset}
 .tb.cl.xt{box-shadow:0 0 0 1.5px hsl(270 60% 70%) inset}
 .tb small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tc{display:flex;align-items:flex-start;gap:5px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
-.tb.tc{padding-right:18px}
-.tb.tc .x{position:absolute;right:0;top:0;font-size:15px;padding:0 5px;line-height:1.2}
-.tt{min-width:0;flex:1}.tt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
-.tc.dn .tt{text-decoration:line-through;opacity:.6}
+.tc{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 .tc.dg{opacity:.85;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:grabbing}
 .rz{position:absolute;left:0;right:0;bottom:0;height:12px;cursor:ns-resize;touch-action:none}
 .rz::after{content:"";position:absolute;left:50%;bottom:3px;width:26px;height:3px;border-radius:3px;background:hsl(var(--h) 40% 50%);transform:translateX(-50%);opacity:.6}
-.oc{padding:6px 8px;border-radius:12px;background:hsl(var(--h) 80% var(--l));margin-bottom:5px;border-left:4px solid hsl(var(--h) 60% 55%);align-items:center}
-.oc .tt b{font-size:13.5px}.oc .tt small{color:var(--mut);font-size:11px}
-.sb{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid hsl(var(--h) 40% 60%);background:var(--card);padding:0;font-size:12px;line-height:1;color:var(--ink)}
-.sb.done{background:hsl(150 55% calc(var(--l) - 6%))}.sb.half{background:hsl(42 90% var(--l))}
 .fm .row input[type=time]{flex:1 1 100px}.fm .row input[type=date]{flex:1 1 130px}
 .wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 .wd2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
@@ -209,39 +201,57 @@ textarea{width:100%;min-height:54px;border:1.5px solid var(--line);background:va
 .pr input.nm{flex:1 1 140px}
 .lk a{color:var(--acc);word-break:break-all;font-size:13px}
 
-.tb.tc{display:flex;flex-direction:column;gap:2px;padding:4px 8px 13px 7px;overflow:hidden}
-.tk-h{display:flex;align-items:center;gap:6px;min-width:0}
-.tk-tag{font-size:10.5px;font-weight:700;color:var(--ink);background:var(--card);border-radius:99px;padding:1px 8px;white-space:nowrap}
-.tk-act{margin-left:auto;display:flex;gap:4px;flex:none}
-.ib{border:0;background:var(--card);color:var(--ink);border-radius:8px;width:26px;height:26px;font-size:14px;padding:0;line-height:1;flex:none}
-.tk-b{display:flex;flex-direction:column;min-width:0;flex:1;justify-content:center;gap:1px}
-.tk-t{font-weight:700;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.tk-s{font-size:12px;color:var(--mut);line-height:1.25;overflow-wrap:anywhere}
-.tk-f{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1.2}
-.t-s{display:none}
-.nar .tk-act,.nar .tk-tag{display:none}
-.z-xs,.z-sm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:0;align-content:center}
-.z-xs{padding:0 7px 0 5px}
-.z-sm{padding:2px 7px 7px 5px}
-.z-xs .tk-h,.z-sm .tk-h{display:contents}
-.z-xs .tk-tag,.z-xs .tk-act,.z-xs .tk-s,.z-sm .tk-tag,.z-sm .tk-act,.z-xs .t-l,.z-sm .t-l,.z-xs .tk-f{display:none}
-.z-xs .t-s,.z-sm .t-s{display:inline}
-.z-xs .sb,.z-sm .sb{grid-column:1;grid-row:1}
-.z-xs .tk-b,.z-sm .tk-b{grid-column:2;grid-row:1;flex:none}
-.z-xs .tk-t,.z-sm .tk-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
-.z-sm .tk-s{display:none}
-.z-sm .tk-f{grid-column:2/4;grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.z-xs .rz{height:6px}
-.z-md{padding:5px 9px 14px 8px;gap:3px}
-.z-md .tk-t{font-size:14.5px;-webkit-line-clamp:3}
-.z-lg{padding:9px 12px 16px 10px;gap:6px}
-.z-lg .tk-t{font-size:17px;-webkit-line-clamp:5}
-.z-lg .tk-s{font-size:13.5px}
-.z-lg .tk-f{font-size:12.5px}
-.z-lg .tk-tag{font-size:11.5px;padding:2px 10px}
-.z-lg .sb{width:28px;height:28px;font-size:14px;border-radius:9px}
-.z-lg .ib{width:30px;height:30px;font-size:16px}
-.oc .ib{width:28px;height:28px}
+
+.tb.tc,.oc.tc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px;border-left:0;background:hsl(var(--h) 72% calc(var(--l) + 1%));color:var(--ink)}
+.tb.tc{padding:5px 8px 12px 9px;overflow:hidden;align-items:center}
+.oc.tc{padding:8px 6px 8px 10px;border-radius:13px;margin-bottom:6px;align-items:center}
+.sb{position:relative;flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid hsl(var(--h) 30% 58%);background:transparent;padding:0;font-size:11px;line-height:1;color:var(--ink)}
+.sb::after{content:"";position:absolute;inset:-8px}
+.sb.half{background:hsl(42 85% calc(var(--l) - 4%));border-color:hsl(42 55% 58%)}
+.sb.done{background:hsl(150 45% calc(var(--l) - 4%));border-color:hsl(150 30% 52%)}
+.tk-m{display:flex;flex-direction:column;min-width:0;gap:1px}
+.tk-t{font-weight:700;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+.tk-i{display:inline-block;margin-right:5px;font-weight:400;font-size:12px;color:hsl(var(--h) 45% var(--pcL))}
+.tk-s{font-size:11.5px;color:var(--mut);line-height:1.25;overflow-wrap:anywhere}
+.tk-s:empty{display:none}
+.tk-act{display:flex;gap:0;flex:none}
+.ib{position:relative;border:0;background:none;color:var(--mut);width:24px;height:24px;border-radius:8px;font-size:14px;padding:0;line-height:1;opacity:.8}
+.ib::after{content:"";position:absolute;inset:-4px}
+.tk-tag{font-size:10.5px;font-weight:700;color:var(--ink);background:var(--card);opacity:.92;border-radius:99px;padding:1px 9px;white-space:nowrap;justify-self:start}
+.tk-time{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx1,.tx2,.tx3,.t-s{display:none}
+.tc.dn{opacity:.62}.tc.dn .tk-t{text-decoration:line-through}
+.oc.due{background:var(--soft);cursor:pointer}
+.tb.z-xs{grid-template-areas:"c t h";padding:0 8px 0 7px}
+.z-xs .tk-m{display:contents}.z-xs .sb{grid-area:c;width:15px;height:15px;font-size:10px}
+.z-xs .tk-t{grid-area:t;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.z-xs .tk-time{grid-area:h}.z-xs .tx1,.z-xs .t-s{display:inline}.z-xs .t-l,.z-xs .tk-i{display:none}
+.z-xs .tk-s,.z-xs .tk-act,.z-xs .tk-tag{display:none}.z-xs .rz{height:6px}
+.tb.z-sm{grid-template-areas:"c t a" ". s h";align-content:center;row-gap:0;padding:1px 8px 5px 9px}
+.z-sm .tk-m{display:contents}.z-sm .sb{grid-area:c;width:16px;height:16px;font-size:10px}
+.z-sm .tk-t{grid-area:t;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.z-sm .tk-s{grid-area:s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.z-sm .tk-act{grid-area:a}.z-sm .ib{height:16px;width:20px;font-size:13px}
+.z-sm .tk-time{grid-area:h}.z-sm .tx2{display:inline}.z-sm .tk-tag{display:none}
+.tb.zl{grid-template-areas:"c . a" "x x x" "g . h";grid-template-rows:auto 1fr auto;row-gap:2px;align-items:start}
+.zl .tk-m{grid-area:x;align-self:center}.zl .sb{grid-area:c}.zl .tk-act{grid-area:a}
+.zl .tk-tag{grid-area:g;align-self:end}.zl .tk-time{grid-area:h;justify-self:end;align-self:end}.zl .tx3{display:inline}
+.z-md .tk-t{font-size:14.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.tb.z-lg{padding:10px 12px 16px 11px;row-gap:6px}
+.z-lg .tk-t{font-size:17px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.z-lg .tk-s{font-size:13px}.z-lg .tk-time{font-size:12px}.z-lg .tk-tag{font-size:11.5px;padding:2px 11px}
+.z-lg .sb{width:20px;height:20px;font-size:12px}.z-lg .ib{width:28px;height:28px;font-size:15px}
+.nar .tk-act{display:none}
+.dots u.due{border-radius:3px;opacity:.9}.dots u.due.dn{opacity:.35}
+.pri{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;color:var(--ink)}
+.pri.alta{background:hsl(350 70% var(--l))}.pri.media{background:hsl(40 90% var(--l))}.pri.baja{background:hsl(205 70% var(--l))}
+.ses{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;background:var(--card)}
+.ses input.nm{width:100%}
+.fi .row input[type=time],.fi .row input[type=date]{flex:1 1 110px}
+.dr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dr span{font-size:12.5px;background:var(--card);border-radius:99px;padding:2px 4px 2px 10px}
+.dr button{border:0;background:none;color:var(--mut);font-size:15px;padding:0 6px}
+
 .eov{position:fixed;inset:0;background:var(--ov);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .esh{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}
 @media(min-width:640px){.eov{align-items:center}.esh{border-radius:24px}}
@@ -269,7 +279,7 @@ const SB=supabase.createClient('https://akywfdpioqkqzvpebkof.supabase.co','sb_pu
 let USER=null,READY=false,pushT=null,pending=false,AMSG='';
 const setST=t=>{const e=document.getElementById('st');if(e)e.textContent=t};
 function mig(o){
- o.courses=o.courses||[];o.tpl=o.tpl||{};o.cls=o.cls||[];o.per=o.per||[];o.jobs=o.jobs||[];
+ o.courses=o.courses||[];(o.jobs||[]).forEach(j=>{if(!j.prio)j.prio='media'});o.tpl=o.tpl||{};o.cls=o.cls||[];o.per=o.per||[];o.jobs=o.jobs||[];
  if(!o.courses.length)o.courses.push({id:'c1',name:'3.º Ingeniería Biomédica',terms:{}});
  if(!o.cur||!o.courses.some(c=>c.id==o.cur.cid))o.cur={cid:o.courses[0].id,q:1};
  (o.subjects||[]).forEach(s=>{if(!s.cid||!o.courses.some(c=>c.id==s.cid))s.cid=o.courses[0].id;if(!s.q)s.q=1;s.ev=s.ev||[];s.stat=s.stat||'pend'});
@@ -350,7 +360,7 @@ function cal(){
  const exA=S.exams.filter(e=>sub(e.sid)),ex=exA.filter(e=>sub(e.sid).cid==S.cur.cid).sort((a,b)=>a.date.localeCompare(b.date));
  let c='';for(let i=0;i<off;i++)c+='<div class="cell empty"></div>';
  for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),f=isFree(k),ts=f?[]:S.tasks.filter(t=>t.date==k),xs=exA.filter(e=>e.date==k),vc=per(k);
-  c+=`<button class="cell${k==today?' today':''}${f?' free':''}${xs.length?' exam':''}${vc?' vac':''}" ${xs.length?`style="--h:${hue(sub(xs[0].sid))}"`:''} onclick="openDay('${k}')" aria-label="Día ${d}"><b>${d}</b>${f?'<i class="fr">libre ♡</i>':''}${xs.map(e=>`<span class="ex" style="--h:${hue(sub(e.sid))}">${esc(ini(sub(e.sid).name))}</span>`).join('')}<span class="dots">${ts.map(t=>`<u class="${{done:'dn',half:'hf',pend:''}[stOf(t)]}" style="--h:${tinfo(t).h}"></u>`).join('')}</span></button>`}
+  c+=`<button class="cell${k==today?' today':''}${f?' free':''}${xs.length?' exam':''}${vc?' vac':''}" ${xs.length?`style="--h:${hue(sub(xs[0].sid))}"`:''} onclick="openDay('${k}')" aria-label="Día ${d}"><b>${d}</b>${f?'<i class="fr">libre ♡</i>':''}${xs.map(e=>`<span class="ex" style="--h:${hue(sub(e.sid))}">${esc(ini(sub(e.sid).name))}</span>`).join('')}<span class="dots">${ts.map(t=>`<u class="${{done:'dn',half:'hf',pend:''}[stOf(t)]}" style="--h:${tinfo(t).h}"></u>`).join('')}${S.jobs.filter(j=>j.due==k).map(j=>`<u class="due${j.st=='done'?' dn':''}" style="--h:${sub(j.sid)?hue(sub(j.sid)):270}"></u>`).join('')}</span></button>`}
  const cd=ex.length?`<div class="cd">${ex.map(e=>{const l=left(e.date),s=sub(e.sid);return `<div style="--h:${hue(s)}"><b>${l<0?'✓':l==0?'¡Hoy!':l}</b><span>${l<0?'examen hecho':l==1?'día restante':l>0?'días restantes':'a por ello'}</span><span>${esc(s.name)}</span></div>`}).join('')}</div>`:'<div class="card mut">Añade tus exámenes abajo para ver la cuenta atrás ♡</div>';
  return cd+`<div class="card" id="cc"><div class="mh"><button class="arrow" onclick="mv(-1)" aria-label="Mes anterior">‹</button><h2>${MES[m]} ${y}</h2><button class="arrow" onclick="mv(1)" aria-label="Mes siguiente">›</button></div>
  <div class="mwd">${['L','M','X','J','V','S','D'].map(w=>`<div class="wd">${w}</div>`).join('')}</div><div class="mw"><div class="mgrid ${an}">${c}${'<div class="cell empty"></div>'.repeat((7-(off+n)%7)%7)}</div></div>
@@ -418,7 +428,7 @@ const DOWN=['','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domin
 const KINDS=['Teoría','Práctica','Laboratorio','Seminario','Tutoría','Otro'];
 const PK=['Vacaciones','Festivo','Puente','Periodo sin docencia','Otro'];
 const JT=['Individual','Grupal','Práctica','Presentación','Informe','Otro'];
-const JST={pend:'Pendiente',proc:'En proceso',done:'Entregado'};
+const JST={pend:'Pendiente',proc:'En proceso',done:'Terminado'},PRI={alta:'Alta',media:'Media',baja:'Baja'},PW={alta:0,media:1,baja:2};
 const STL={pend:'Pendiente',ok:'Aprobada',ko:'Suspensa'};
 const TF=['sid','start','end','room','prof','kind','group'];
 const dowOf=k=>new Date(k+'T00:00').getDay()||7;
@@ -449,14 +459,18 @@ function pro(){const L=curS(),T=S.tasks.filter(t=>t.tid&&topic(t)&&!isFree(t.dat
  <div class="g2">${L.map(x=>{const f=x.topics.filter(t=>t.notes&&t.study).length,ts=T.filter(t=>t.sid==x.id),td=ts.filter(isDone).length,th=ts.filter(t=>stOf(t)=='half').length;return `<div class="card" style="--h:${hue(x)};background:hsl(${hue(x)} 80% var(--l))"><h3>${esc(x.name)}</h3><h2 style="margin:6px 0">${pct(x)}%</h2>${bar(pct(x),hue(x))}<p>${f} temas terminados · ${x.topics.length-f} pendientes<br>Apuntes: ${x.topics.filter(t=>t.notes).length}/${x.topics.length} · Estudio: ${x.topics.filter(t=>t.study).length}/${x.topics.length}<br>Tareas: ${td} hechas · ${th} a medias · ${ts.length-td-th} pendientes</p></div>`}).join('')||'<p class="mut">No hay asignaturas en este cuatrimestre.</p>'}</div>`+gview()}
 
 /* ================= tareas: información, estado ================= */
-function tinfo(t){if(t.wid){const j=S.jobs.find(x=>x.id==t.wid)||{},x=sub(j.sid);return{ic:'⚑',a:j.name||'Trabajo',b:t.title||'',h:x?hue(x):270,main:j.name||'Trabajo',ms:j.name||'Trabajo',s1:t.title||'',tag:'Trabajo'}}
+function tinfo(t){if(t.wid){const j=S.jobs.find(x=>x.id==t.wid)||{},x=sub(j.sid);return{ic:'⚑',a:j.name||'Trabajo',b:t.title||'',h:x?hue(x):270,main:t.title||'Sesión de trabajo',ms:t.title||'Sesión de trabajo',s1:(j.name||'Trabajo')+(x?' · '+x.name:''),tag:'Trabajo'}}
  if(t.tid){const x=sub(t.sid),p=topic(t)||{};return{ic:t.type=='notes'?'✎':'☰',a:(x?ini(x.name)+' · ':'')+(p.name||''),b:TL[t.type]||'',h:x?hue(x):330,main:p.name||'',ms:(x?ini(x.name)+' · ':'')+(p.name||''),s1:x?x.name:'',tag:TL[t.type]||''}}
  const x=sub(t.sid);return{ic:'♡',a:t.title||'Tarea',b:x?x.name:'',h:x?hue(x):300,main:t.title||'Tarea',ms:t.title||'Tarea',s1:x?x.name:'',tag:'Personal'}}
 const cycT=id=>{const t=S.tasks.find(x=>x.id==id),q=stOf(t);setS(id,t.tid?{pend:'half',half:'done',done:'pend'}[q]:(q=='done'?'pend':'done'))};
 const tg=id=>{const t=S.tasks.find(x=>x.id==id);t.st=t.st=='done'?'pend':'done'};
-const sbtn=t=>{const q=stOf(t);return `<button class="sb ${q}" onclick="go(()=>cycT('${t.id}'))" aria-label="Cambiar estado">${q=='done'?'✓':q=='half'?'◐':'○'}</button>`};
+const sbtn=t=>{const q=stOf(t);return `<button class="sb ${q}" onclick="go(()=>cycT('${t.id}'))" aria-label="Cambiar estado">${q=='done'?'✓':q=='half'?'◐':''}</button>`};
 const delTk=id=>go(()=>{S.tasks=S.tasks.filter(x=>x.id!=id)});
-function ocard(t){const I=tinfo(t);return `<div class="tc oc${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="--h:${I.h}">${sbtn(t)}<span class="tt"><b>${esc(I.ic+' '+I.a)}</b><small>${esc(I.b)}${t.block?(I.b?' · ':'')+(t.block=='am'?'mañana':'tarde'):''}</small></span><button class="ib" aria-label="Editar" onclick="openTE('${t.id}')">✎</button><button class="x" aria-label="Eliminar" onclick="delTk('${t.id}')">×</button></div>`}
+const sline=(t,I)=>[I.s1,t.block&&t.start==null?(t.block=='am'?'mañana':'tarde'):'',stOf(t)=='half'?'a medias':''].filter(Boolean).join(' · ');
+function ocard(t){const I=tinfo(t);return `<div class="tc oc${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="--h:${I.h}">${sbtn(t)}<div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">${I.ic}</span>${esc(I.main)}</b><span class="tk-s">${esc(sline(t,I))}</span></div><span class="tk-act"><button class="ib" aria-label="Editar" onclick="openTE('${t.id}')">✎</button><button class="ib" aria-label="Eliminar" onclick="delTk('${t.id}')">×</button></span></div>`}
+const togJob=id=>{const j=job(id);if(j.st=='done'){j.st=j.prev&&j.prev!='done'?j.prev:'pend'}else{j.prev=j.st;j.st='done'}};
+function goJob(id){DAY=null;CF=null;AF=null;TE=null;V='tra';JB=id;JDEL=null;render()}
+function dcard(j){const x=sub(j.sid),d=j.st=='done';return `<div class="tc oc due${d?' dn':''}" style="--h:${x?hue(x):270}" onclick="goJob('${j.id}')"><button class="sb ${d?'done':''}" aria-label="${d?'Marcar el trabajo como pendiente':'Marcar el trabajo como terminado'}" onclick="event.stopPropagation();go(()=>togJob('${j.id}'))">${d?'✓':''}</button><div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">⚑</span>Entrega: ${esc(j.name)}</b><span class="tk-s">${esc(['Fecha de entrega',x&&x.name,'Prioridad '+(PRI[j.prio||'media']||'').toLowerCase(),d?'':'por organizar'].filter(Boolean).join(' · '))}</span></div><span></span></div>`}
 const examCard=e=>{const x=sub(e.sid),l=left(e.date),fn=x.topics.filter(t=>t.notes&&t.study).length;return `<div class="xcard" style="--h:${hue(x)}"><span class="ini">${esc(ini(x.name))}</span><div><b>Examen: ${esc(x.name)}</b><br><span>${l<0?'Examen ya realizado':l==0?'¡Es hoy!':'Faltan '+l+(l==1?' día':' días')} · ${pct(x)}% preparado · ${fn}/${x.topics.length} temas terminados</span></div></div>`};
 
 /* ================= clases: filas y editor ================= */
@@ -505,6 +519,7 @@ function addAct(){const a=AF,k=DAY,t={id:uid(),date:k,st:'pend'};
  else{if(!(a.title||'').trim())return af('Escribe un título.');t.title=a.title.trim();if(a.sid)t.sid=a.sid}
  if(a.timed){if(a.end<=a.start)return af('La hora de fin debe ser posterior a la de inicio.');t.start=a.start;t.end=a.end}
  if(t.tid&&S.tasks.some(x=>x.date==k&&x.sid==t.sid&&x.tid==t.tid&&x.type==t.type))return af('Esa tarea ya está en este día.');
+ if(t.wid&&S.tasks.some(x=>x.wid==t.wid&&x.date==k&&x.title==t.title&&x.start==t.start))return af('Esa sesión ya existe en este día.');
  go(()=>{S.tasks.push(t);AF=null})}
 
 /* ================= línea temporal ================= */
@@ -520,8 +535,8 @@ function tline(k){const items=[];
   if(i.cls){const c=i.cls,x=sub(c.sid);return `<div class="tb cl${c.mod?' md':''}${c.extra?' xt':''}" style="${pos};--h:${x?hue(x):270}" onclick="openCF('${k}','${c.tid||''}','${c.eid||''}')"><b>${hm(c.start)}</b> ${esc(x?ini(x.name):'Clase')}<small>${esc(c.room||'')}</small></div>`}
   return tcard(i.t,pos,ht,i.n)}).join('')}</div>`}
 
-function tcard(t,pos,ht,n){const I=tinfo(t),sz=ht<30?'xs':ht<90?'sm':ht<150?'md':'lg',d=t.end-t.start,dt=d%60?(d>=60?Math.floor(d/60)+' h ':'')+d%60+' min':(d/60)+' h';
- return `<div class="tb tc z-${sz}${n>1?' nar':''}${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="${pos};--h:${I.h}"><div class="tk-h">${sbtn(t)}<span class="tk-tag">${esc(I.tag)}</span><span class="tk-act"><button class="ib" aria-label="Editar actividad" onclick="openTE('${t.id}')">✎</button><button class="ib" aria-label="Eliminar actividad" onclick="delTk('${t.id}')">×</button></span></div><div class="tk-b"><b class="tk-t"><span class="t-s" aria-hidden="true">${esc(I.ms)}</span><span class="t-l">${esc(I.main)}</span></b><span class="tk-s">${esc(I.s1)}</span></div><div class="tk-f">${hm(t.start)} – ${hm(t.end)} · ${dt}</div><i class="rz"></i></div>`}
+function tcard(t,pos,ht,n){const I=tinfo(t),sz=ht<30?'xs':ht<90?'sm':ht<150?'md':'lg',d=t.end-t.start,dt=d%60?(d>=60?Math.floor(d/60)+' h ':'')+d%60+' min':(d/60)+' h',tm=hm(t.start)+'–'+hm(t.end);
+ return `<div class="tb tc z-${sz}${sz=='md'||sz=='lg'?' zl':''}${n>1?' nar':''}${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="${pos};--h:${I.h}">${sbtn(t)}<div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">${I.ic}</span><span class="t-s" aria-hidden="true">${esc(I.ms)}</span><span class="t-l">${esc(I.main)}</span></b><span class="tk-s">${esc(sline(t,I))}</span></div><span class="tk-act"><button class="ib" aria-label="Editar actividad" onclick="openTE('${t.id}')">✎</button><button class="ib" aria-label="Eliminar actividad" onclick="delTk('${t.id}')">×</button></span><span class="tk-tag">${esc(I.tag)}</span><span class="tk-time"><span class="tx1">${hm(t.start)}</span><span class="tx2">${tm}</span><span class="tx3">${tm} · ${dt}</span></span><i class="rz"></i></div>`}
 /* ---- arrastrar: mover, cambiar duración, objetivos <-> agenda ---- */
 let DG=null;const r15=n=>Math.round(n/15)*15;
 const dgSheet=()=>$('modal').firstElementChild;
@@ -560,19 +575,19 @@ function dayM0(){if(!DAY)return '';const k=DAY,f=isFree(k),v=per(k),cl=classes(k
  <div class="row" style="margin-bottom:10px"><button class="btn ${f?'':'ghost'}" onclick="go(()=>{S.days['${k}']={free:${!f}}})">${f?'Quitar día libre':'Marcar como día libre ♡'}</button></div>
  <div class="card"><div class="mh" style="margin-bottom:6px"><h3>Horario de clases</h3><button class="add" onclick="newCls('${k}')">+ Clase extra</button></div>${CF&&CF.mode=='day'&&CF.k==k?cfForm():''}${cl.map(crow).join('')||`<p class="mut">${v?'Sin clases: '+esc(v.name):'Sin clases este día.'}</p>`}</div>
  ${f?'<div class="card mut">Día libre: hoy no se estudia ✿</div>':`${AF?`<div class="card">${afForm()}</div>`:''}
- <div class="card" id="obj"><div class="mh" style="margin-bottom:6px"><h3>Objetivos del día</h3><button class="add" onclick="newAF(false)">+ Objetivo</button></div>${objs.map(ocard).join('')||'<p class="mut">Sin objetivos. Mantén pulsado uno y arrástralo a la agenda cuando tenga hora.</p>'}</div>
+ <div class="card" id="obj"><div class="mh" style="margin-bottom:6px"><h3>Objetivos del día</h3><button class="add" onclick="newAF(false)">+ Objetivo</button></div>${S.jobs.filter(j=>j.due==k).map(dcard).join('')+objs.map(ocard).join('')||'<p class="mut">Sin objetivos. Mantén pulsado uno y arrástralo a la agenda cuando tenga hora.</p>'}</div>
  <div class="card"><div class="mh" style="margin-bottom:6px"><h3>Planificación por horas</h3><button class="add" onclick="newAF(true)">+ Actividad</button></div>${tline(k)}</div>`}</div>`}
 
 /* ================= editar una actividad ================= */
 function openTE(id){const t=S.tasks.find(x=>x.id==id);if(!t)return;const timed=t.start!=null;
- TE={id,o:{kind:t.wid?'work':t.tid?'study':'personal',title:t.title||'',sid:t.sid||'',tid:t.tid||'',type:t.type||'study',wid:t.wid||'',timed,start:timed?t.start:540,end:timed?t.end:540+(t.dur||60)}};render()}
+ TE={id,o:{date:t.date,kind:t.wid?'work':t.tid?'study':'personal',title:t.title||'',sid:t.sid||'',tid:t.tid||'',type:t.type||'study',wid:t.wid||'',timed,start:timed?t.start:540,end:timed?t.end:540+(t.dur||60)}};render()}
 const tee=m=>{TE.err=m;render()};
 function teOv(){const o=TE.o,t=S.tasks.find(x=>x.id==TE.id);if(!t)return '';const sl=subsFor(t.date).slice(),x=sub(o.sid),opt=(v,l,s)=>`<option value="${v}"${s?' selected':''}>${l}</option>`;
  if(o.sid&&x&&!sl.some(y=>y.id==o.sid))sl.push(x);
  const sopt=sl.map(y=>opt(y.id,esc(y.name),y.id==o.sid)).join('');
  return `<div class="eov" onclick="if(event.target==this){TE=null;render()}"><div class="esh"><div class="mh" style="margin-bottom:8px"><h3>Editar actividad</h3><button class="arrow" onclick="TE=null;render()" aria-label="Cerrar">×</button></div>
  ${o.kind=='study'?`<div class="row"><select onchange="TE.o.sid=this.value;TE.o.tid='';render()" aria-label="Asignatura">${opt('','Asignatura',!o.sid)}${sopt}</select><select onchange="TE.o.tid=this.value" aria-label="Tema">${opt('','Tema',!o.tid)}${x?x.topics.map(p=>opt(p.id,esc(p.name),p.id==o.tid)).join(''):''}</select><select onchange="TE.o.type=this.value" aria-label="Actividad">${opt('study','Estudiar',o.type!='notes')}${opt('notes','Hacer apuntes',o.type=='notes')}</select></div>`
- :o.kind=='work'?`<div class="row"><select onchange="TE.o.wid=this.value" aria-label="Trabajo">${opt('','Trabajo',!o.wid)}${S.jobs.map(j=>opt(j.id,esc(j.name),j.id==o.wid)).join('')}</select><input class="nm" placeholder="Qué voy a hacer" value="${esc(o.title)}" oninput="TE.o.title=this.value" aria-label="Nombre"></div>`
+ :o.kind=='work'?`<div class="row"><select onchange="TE.o.wid=this.value" aria-label="Trabajo">${opt('','Trabajo',!o.wid)}${S.jobs.map(j=>opt(j.id,esc(j.name),j.id==o.wid)).join('')}</select><input class="nm" placeholder="Qué voy a hacer" value="${esc(o.title)}" oninput="TE.o.title=this.value" aria-label="Nombre"><input type="date" value="${o.date}" onchange="TE.o.date=this.value" aria-label="Día de la sesión"></div>`
  :`<div class="row"><input class="nm" placeholder="Nombre de la actividad" value="${esc(o.title)}" oninput="TE.o.title=this.value" aria-label="Nombre"><select onchange="TE.o.sid=this.value" aria-label="Asignatura (opcional)">${opt('','Sin asignatura',!o.sid)}${sopt}</select></div>`}
  <div class="row" style="margin-top:8px"><select onchange="TE.o.timed=this.value=='1';render()" aria-label="Horario">${opt('1','Con hora',o.timed)}${opt('0','Sin hora (objetivo)',!o.timed)}</select>${o.timed?`<input type="time" value="${hm(o.start)}" onchange="{const d=TE.o.end-TE.o.start;TE.o.start=mm(this.value);TE.o.end=Math.min(1440,TE.o.start+d);render()}" aria-label="Inicio"><span class="mut">a</span><input type="time" value="${hm(o.end)}" oninput="TE.o.end=mm(this.value)" aria-label="Fin">`:''}</div>
  ${o.timed?`<div class="row" style="margin-top:8px;gap:6px"><span class="mut">Duración</span>${[30,60,90,120,180,240,300,480].map(d=>`<button class="add" onclick="TE.o.end=Math.min(1440,TE.o.start+${d});render()">${d<60?d+' min':String(d/60).replace('.',',')+' h'}</button>`).join('')}</div>`:''}
@@ -583,7 +598,7 @@ function saveTE(){const o=TE.o,t=S.tasks.find(x=>x.id==TE.id);if(!t)return;
  else if(o.kind=='work'){if(!o.wid)return tee('Elige un trabajo.')}
  else if(!(o.title||'').trim())return tee('Escribe un nombre.');
  if(o.timed&&o.end<=o.start)return tee('La hora de fin debe ser posterior a la de inicio.');
- go(()=>{if(o.kind=='study'){t.sid=o.sid;t.tid=o.tid;t.type=o.type}else if(o.kind=='work'){t.wid=o.wid;t.title=(o.title||'').trim()||'Sesión de trabajo'}else{t.title=o.title.trim();if(o.sid)t.sid=o.sid;else delete t.sid}
+ go(()=>{if(o.kind=='study'){t.sid=o.sid;t.tid=o.tid;t.type=o.type}else if(o.kind=='work'){t.wid=o.wid;t.title=(o.title||'').trim()||'Sesión de trabajo';if(o.date)t.date=o.date}else{t.title=o.title.trim();if(o.sid)t.sid=o.sid;else delete t.sid}
   if(o.timed){t.start=o.start;t.end=o.end;delete t.dur}else if(t.start!=null){t.dur=t.end-t.start;delete t.start;delete t.end}
   TE=null})}
 
@@ -611,26 +626,47 @@ const setT=(cid,q,f,v)=>{const c=crs(cid);c.terms=c.terms||{};c.terms[q]=c.terms
 function addP(){const a=AP;if(!a.from||!a.to||a.to<a.from)return;go(()=>{S.per.push({id:uid(),cid:S.cur.cid,name:a.name.trim()||a.kind,from:a.from,to:a.to,kind:a.kind});AP=null})}
 
 /* ================= trabajos y entregas ================= */
-function ficha(j){const ss=S.tasks.filter(t=>t.wid==j.id).sort((a,b)=>a.date.localeCompare(b.date)),links=(j.links||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const tsk=id=>S.tasks.find(x=>x.id==id);
+const sesDate=(id,v)=>{if(v)go(()=>{tsk(id).date=v})};
+const sesTitle=(id,v)=>{tsk(id).title=v;save()};
+function sesTime(id,w,v){const t=tsk(id);go(()=>{const timed=t.start!=null,dur=timed?t.end-t.start:(t.dur||60);
+ if(v===''){if(timed){t.dur=dur;delete t.start;delete t.end}return}
+ const m=mm(v);if(w=='start'){t.start=m;t.end=Math.min(1440,m+dur)}else if(timed){if(m>t.start)t.end=m}else{t.end=m;t.start=Math.max(0,m-dur)}})}
+function sesRow(t){return `<div class="ses"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:center">${sbtn(t)}<input type="date" value="${t.date}" onchange="sesDate('${t.id}',this.value)" aria-label="Día de la sesión"><button class="x" aria-label="Quitar sesión" onclick="delTk('${t.id}')">×</button></div>
+ <input class="nm" value="${esc(t.title||'')}" oninput="sesTitle('${t.id}',this.value)" aria-label="Qué haré"><div class="row" style="gap:6px"><input type="time" value="${t.start!=null?hm(t.start):''}" onchange="sesTime('${t.id}','start',this.value)" aria-label="Hora de inicio"><span class="mut">a</span><input type="time" value="${t.start!=null?hm(t.end):''}" onchange="sesTime('${t.id}','end',this.value)" aria-label="Hora de fin"><span class="mut">hora opcional</span></div></div>`}
+function ficha(j){const ss=S.tasks.filter(t=>t.wid==j.id).sort((a,b)=>a.date.localeCompare(b.date)||(a.start==null?9999:a.start)-(b.start==null?9999:b.start)),links=(j.links||'').split('\n').map(x=>x.trim()).filter(Boolean);
  return `<div class="fi"><input class="nm" value="${esc(j.name)}" oninput="job('${j.id}').name=this.value;save()" onchange="render()" aria-label="Nombre">
- <div class="row"><select onchange="go(()=>job('${j.id}').sid=this.value)" aria-label="Asignatura"><option value="">Sin asignatura</option>${S.subjects.filter(x=>x.cid==S.cur.cid||x.id==j.sid).map(x=>`<option value="${x.id}"${x.id==j.sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select><select onchange="go(()=>job('${j.id}').kind=this.value)" aria-label="Tipo">${JT.map(x=>`<option${x==j.kind?' selected':''}>${x}</option>`).join('')}</select><input type="date" value="${j.due||''}" onchange="go(()=>job('${j.id}').due=this.value)" aria-label="Fecha límite"></div>
+ <div class="row"><select onchange="go(()=>job('${j.id}').sid=this.value)" aria-label="Asignatura"><option value="">Sin asignatura</option>${S.subjects.filter(x=>x.cid==S.cur.cid||x.id==j.sid).map(x=>`<option value="${x.id}"${x.id==j.sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select><select onchange="go(()=>job('${j.id}').kind=this.value)" aria-label="Tipo">${JT.map(x=>`<option${x==j.kind?' selected':''}>${x}</option>`).join('')}</select><input type="date" value="${j.due||''}" onchange="go(()=>job('${j.id}').due=this.value)" aria-label="Fecha de entrega"><select onchange="go(()=>job('${j.id}').prio=this.value)" aria-label="Prioridad">${Object.keys(PRI).map(q=>`<option value="${q}"${(j.prio||'media')==q?' selected':''}>Prioridad ${PRI[q].toLowerCase()}</option>`).join('')}</select></div>
  <textarea placeholder="Descripción" oninput="job('${j.id}').desc=this.value;save()">${esc(j.desc||'')}</textarea>
  <textarea placeholder="Enlaces (uno por línea: Drive, campus virtual…)" oninput="job('${j.id}').links=this.value;save()" onchange="render()">${esc(j.links||'')}</textarea>
  ${links.length?`<div class="lk">${links.map(l=>/^https?:\/\//.test(l)?`<div><a href="${esc(l)}" target="_blank" rel="noopener">${esc(l)}</a></div>`:`<div>${esc(l)}</div>`).join('')}</div>`:''}
  <div class="row"><span class="mut">Estado</span>${['pend','proc','done'].map(q=>`<button class="stb2 ${q}${j.st==q?' on':''}" onclick="go(()=>job('${j.id}').st='${q}')">${JST[q]}</button>`).join('')}</div>
- <div class="gh" style="margin:2px 0">Sesiones de trabajo</div>
- ${ss.map(t=>`<div class="jsr" style="--h:270">${sbtn(t)}<span>${fdate(t.date)}${t.start!=null?' · '+hm(t.start):''} — ${esc(t.title||'')}</span><button class="x" aria-label="Quitar sesión" onclick="delTk('${t.id}')">×</button></div>`).join('')||'<p class="mut" style="margin:0">Aún no hay sesiones.</p>'}
- <div class="row"><input type="date" id="ssD" value="${today}" aria-label="Día"><input class="nm" id="ssT" placeholder="Qué haré ese día"><button class="btn" onclick="addSes('${j.id}')">Añadir sesión</button></div>
+ <div class="gh" style="margin:2px 0">Cuándo trabajo en él</div><p class="mut" style="margin:0">Cada sesión aparece sola en el día elegido: en Objetivos del día, o en la agenda por horas si le pones hora.</p>
+ ${ss.map(sesRow).join('')||'<p class="mut" style="margin:0">Aún no hay sesiones.</p>'}
+ <div class="row"><input type="date" id="ssD" value="${today}" aria-label="Día"><input type="time" id="ssS" aria-label="Inicio (opcional)"><input type="time" id="ssE" aria-label="Fin (opcional)"></div><div class="row"><input class="nm" id="ssT" placeholder="Qué haré ese día (ej.: buscar información)"><button class="btn" onclick="addSes('${j.id}')">Añadir sesión</button></div>
  <div class="row"><button class="add dng" onclick="${JDEL==j.id?`go(()=>delJob('${j.id}'))`:`JDEL='${j.id}';render()`}">${JDEL==j.id?'¿Seguro? Eliminar trabajo y sus sesiones':'Eliminar trabajo'}</button></div></div>`}
 const job=id=>S.jobs.find(x=>x.id==id);
-function addSes(id){const d=$('ssD').value;if(!d)return;go(()=>S.tasks.push({id:uid(),date:d,wid:id,title:$('ssT').value.trim()||'Sesión de trabajo',st:'pend'}))}
+function mkSes(id,d,a,b,tx){const t={id:uid(),date:d,wid:id,title:(tx||'').trim()||'Sesión de trabajo',st:'pend'};if(a&&b&&mm(b)>mm(a)){t.start=mm(a);t.end=mm(b)}return t}
+const dupSes=t=>S.tasks.some(x=>x.wid==t.wid&&x.date==t.date&&x.start==t.start&&x.title==t.title);
+function addSes(id){const d=$('ssD').value;if(!d)return;const t=mkSes(id,d,$('ssS').value,$('ssE').value,$('ssT').value);if(dupSes(t))return;go(()=>S.tasks.push(t))}
 function delJob(id){S.jobs=S.jobs.filter(j=>j.id!=id);S.tasks=S.tasks.filter(t=>t.wid!=id);JB=null;JDEL=null}
-function addJob(){const a=JN;if(!(a.name||'').trim())return;const j={id:uid(),name:a.name.trim(),sid:a.sid||'',kind:a.kind,due:a.due||'',desc:a.desc||'',links:'',st:'pend'};go(()=>{S.jobs.push(j);JB=j.id;JN=null})}
-function tra(){const L=S.jobs.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
- let h=`<div class="mh"><h2>Trabajos y entregas</h2><button class="add" onclick="JN=JN?null:{kind:'Individual',sid:''};render()">${JN?'Cerrar':'+ Nuevo trabajo'}</button></div>`;
- if(JN)h+=`<div class="fm" style="margin-bottom:10px"><div class="row"><input class="nm" placeholder="Nombre del trabajo" oninput="JN.name=this.value"></div><div class="row" style="margin-top:6px"><select onchange="JN.sid=this.value" aria-label="Asignatura"><option value="">Sin asignatura</option>${S.subjects.filter(x=>x.cid==S.cur.cid).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><select onchange="JN.kind=this.value" aria-label="Tipo">${JT.map(x=>`<option>${x}</option>`).join('')}</select><input type="date" onchange="JN.due=this.value" aria-label="Fecha límite"></div><textarea style="margin-top:6px" placeholder="Descripción (opcional)" oninput="JN.desc=this.value"></textarea><div class="row" style="margin-top:6px"><button class="btn" onclick="addJob()">Crear trabajo</button></div></div>`;
- return h+(L.map(j=>{const x=sub(j.sid),l=j.due?left(j.due):null,late=l!=null&&l<0&&j.st!='done',open=JB==j.id;
-  return `<div class="jr" style="--h:${x?hue(x):270}"><div class="jh" onclick="JB=${open?'null':`'${j.id}'`};JDEL=null;render()"><span class="ini">${x?esc(ini(x.name)):'—'}</span><div class="xm"><b>${esc(j.name)}</b><small>${j.due?fdate(j.due,{day:'numeric',month:'short'})+(late?' · vencido':l==0?' · hoy':l>0?' · faltan '+l+(l==1?' día':' días'):''):'Sin fecha'} · ${esc(j.kind||'')}</small></div><em class="st ${j.st}">${JST[j.st]}</em></div>${open?ficha(j):''}</div>`}).join('')||'<p class="mut">Aún no hay trabajos. Pulsa “+ Nuevo trabajo”.</p>')}
+function jnAdd(){const d=$('jnD').value;if(!d)return;const a=$('jnS').value,b=$('jnE').value;JN.ses=JN.ses||[];JN.ses.push({date:d,a,b,tx:$('jnT').value});render()}
+function addJob(){const a=JN;if(!(a.name||'').trim())return;const j={id:uid(),name:a.name.trim(),sid:a.sid||'',kind:a.kind||'Individual',due:a.due||'',desc:a.desc||'',links:'',st:a.st||'pend',prio:a.prio||'media'};
+ const ts=(a.ses||[]).map(x=>mkSes(j.id,x.date,x.a,x.b,x.tx)).filter((t,i,arr)=>arr.findIndex(u=>u.date==t.date&&u.start==t.start&&u.title==t.title)==i);
+ go(()=>{S.jobs.push(j);ts.forEach(t=>S.tasks.push(t));JB=j.id;JN=null})}
+function tra(){const L=S.jobs.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')||PW[a.prio||'media']-PW[b.prio||'media']);
+ let h=`<div class="mh"><h2>Trabajos y entregas</h2><button class="add" onclick="JN=JN?null:{kind:'Individual',sid:'',prio:'media',st:'pend',ses:[]};render()">${JN?'Cerrar':'+ Nuevo trabajo'}</button></div>`;
+ if(JN){const o=JN,sel=(v,l,c)=>`<option value="${v}"${c?' selected':''}>${l}</option>`;
+  h+=`<div class="fm" style="margin-bottom:10px"><div class="row"><input class="nm" placeholder="Nombre del trabajo" value="${esc(o.name||'')}" oninput="JN.name=this.value"></div>
+  <div class="row" style="margin-top:6px"><select onchange="JN.sid=this.value" aria-label="Asignatura">${sel('','Sin asignatura',!o.sid)}${S.subjects.filter(x=>x.cid==S.cur.cid).map(x=>sel(x.id,esc(x.name),x.id==o.sid)).join('')}</select><select onchange="JN.kind=this.value" aria-label="Tipo">${JT.map(x=>sel(x,x,x==o.kind)).join('')}</select></div>
+  <div class="row" style="margin-top:6px"><input type="date" value="${o.due||''}" onchange="JN.due=this.value" aria-label="Fecha de entrega"><select onchange="JN.prio=this.value" aria-label="Prioridad">${Object.keys(PRI).map(q=>sel(q,'Prioridad '+PRI[q].toLowerCase(),q==o.prio)).join('')}</select><select onchange="JN.st=this.value" aria-label="Estado">${Object.keys(JST).map(q=>sel(q,JST[q],q==o.st)).join('')}</select></div>
+  <textarea style="margin-top:6px" placeholder="Descripción (opcional)" oninput="JN.desc=this.value">${esc(o.desc||'')}</textarea>
+  <div class="gh" style="margin:8px 0 2px">Cuándo quiero trabajar en él (opcional)</div><p class="mut" style="margin:0 0 4px">Cada sesión aparecerá en tu planificación de ese día.</p>
+  <div class="dr">${(o.ses||[]).map((x,i)=>`<span>${fdate(x.date,{day:'numeric',month:'short'})}${x.a&&x.b?' · '+x.a+'–'+x.b:''}${x.tx?' · '+esc(x.tx):''}<button aria-label="Quitar" onclick="JN.ses.splice(${i},1);render()">×</button></span>`).join('')}</div>
+  <div class="row"><input type="date" id="jnD" value="${today}" aria-label="Día"><input type="time" id="jnS" aria-label="Inicio (opcional)"><input type="time" id="jnE" aria-label="Fin (opcional)"></div><div class="row" style="margin-top:6px"><input class="nm" id="jnT" placeholder="Qué haré ese día"><button class="btn ghost" onclick="jnAdd()">+ Sesión</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="addJob()">Crear trabajo</button></div></div>`}
+ return h+(L.map(j=>{const x=sub(j.sid),l=j.due?left(j.due):null,late=l!=null&&l<0&&j.st!='done',open=JB==j.id,ss=S.tasks.filter(t=>t.wid==j.id),sd=ss.filter(isDone).length;
+  return `<div class="jr" style="--h:${x?hue(x):270}"><div class="jh" onclick="JB=${open?'null':`'${j.id}'`};JDEL=null;render()"><span class="ini">${x?esc(ini(x.name)):'—'}</span><div class="xm"><b>${esc(j.name)}</b><small>${j.due?fdate(j.due,{day:'numeric',month:'short'})+(late?' · vencido':l==0?' · hoy':l>0?' · faltan '+l+(l==1?' día':' días'):''):'Sin fecha'} · ${esc(j.kind||'')}${ss.length?' · '+sd+'/'+ss.length+' sesiones':''}</small></div><span class="pri ${j.prio||'media'}">${PRI[j.prio||'media']}</span><em class="st ${j.st}">${JST[j.st]}</em></div>${open?ficha(j):''}</div>`}).join('')||'<p class="mut">Aún no hay trabajos. Pulsa “+ Nuevo trabajo”.</p>')}
 
 function render(){
  const cs=document.querySelector('.chips'),csl=cs?cs.scrollLeft:0;const sc=$('modal').firstElementChild?$('modal').firstElementChild.scrollTop:0;
