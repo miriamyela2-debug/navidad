@@ -101,6 +101,38 @@ input.nm{flex:1;min-width:120px}
 .stb{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
 .stb.half{background:hsl(45 90% var(--l));border-color:hsl(45 80% 60%)}
 .stb.done{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+:root{--pcL:42%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pcL:74%}}
+:root[data-theme="dark"]{--pcL:74%}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1.5px solid transparent;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:700;background:hsl(var(--h) 80% var(--l))}
+.chip.on{border-color:hsl(var(--h) 55% 55%)}
+.chip.add1{background:var(--soft);color:var(--mut);padding:3px 13px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;margin-bottom:12px}
+.sh{display:flex;align-items:center;gap:8px}
+.sh h3{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc{font:600 14px Fredoka,sans-serif;color:hsl(var(--h) 60% var(--pcL))}
+.dots3{border:0;background:var(--soft);border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;color:var(--mut);padding:0}
+.bar.thin{height:5px;margin:6px 0 5px}
+.stl{display:flex;gap:12px;font-size:12px;color:var(--mut);flex-wrap:wrap;margin-bottom:6px}
+.menu{background:var(--soft);border-radius:14px;padding:10px;margin:6px 0 8px;display:flex;flex-direction:column;gap:8px}
+.menu .nm{width:100%}
+.menu .sw{width:22px;height:22px}
+.add.on{background:var(--soft);color:var(--ink)}
+.add.dng{color:hsl(350 60% 55%);border-color:hsl(350 60% 80%)}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;align-items:center;min-height:36px}
+.tr.ed{grid-template-columns:minmax(0,1fr) 54px 54px 28px}
+.tr.th{min-height:18px;font-size:11px;color:var(--mut);text-align:center}
+.tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.tr.fin .tn{text-decoration:line-through;opacity:.55}
+input.tn{border-radius:10px;padding:4px 8px;margin-right:6px;font-size:14px}
+.ind{justify-self:center;width:46px;height:28px;border:0;border-radius:10px;font-size:14px;padding:0;background:var(--soft);color:var(--mut)}
+.ind.half{background:hsl(42 90% var(--l));color:var(--ink)}
+.ind.done{background:hsl(150 55% calc(var(--l) - 6%));color:var(--ink)}
+.fm .row .nm{flex:1 1 140px}
+.fm .row input[type=number]{flex:0 0 64px}
 </style>
 </head>
 <body>
@@ -118,12 +150,13 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.subjects)S={subjects:[{id:'s1',name:'Equipos de Terapia y Rehabilitación',c:0,topics:[1,2,3,4,5].map(n=>({id:'t'+n,name:'Tema '+n,notes:false,study:false}))}],exams:[],days:{},tasks:[]};
-const today=iso(new Date());let V='cal',M=new Date();M.setDate(1);let SEL=null,DAY=null,DR={am:{},pm:{}},EXF=false,ANIM='';
+mig(S);const today=iso(new Date());let V='cal',M=new Date();M.setDate(1);let SEL=null,DAY=null,DR={am:{},pm:{}},EXF=false,ANIM='',NEWS=false,MENU=false,EDT=false,ADDT=false,DELC=false;
 
 const go=f=>{f();save();render()};
 const SB=supabase.createClient('https://akywfdpioqkqzvpebkof.supabase.co','sb_publishable_lhNUIZ7XNqDOyFp-5aJCnQ_A38mh2fR');
 let USER=null,READY=false,pushT=null,pending=false,AMSG='';
 const setST=t=>{const e=document.getElementById('st');if(e)e.textContent=t};
+function mig(o){(o.tasks||[]).forEach(t=>{if(!t.st){const q=(o.subjects||[]).find(x=>x.id==t.sid),p=q&&q.topics.find(x=>x.id==t.tid);t.st=p&&p[t.type]?'done':p&&p[t.type+'H']?'half':'pend'}});return o}
 function save(){S._ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
  if(USER){pending=true;clearTimeout(pushT);pushT=setTimeout(push,700);setST('Guardando…')}}
 async function push(){if(!USER)return;
@@ -137,7 +170,7 @@ async function pull(){if(!USER||pending)return;
   const x=r.data.contenido;
   if(x&&x.subjects&&(x._ts||0)>(S._ts||0)){
    const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName))return;
-   S=x;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render();setST('Sincronizado ☁')}
+   S=mig(x);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render();setST('Sincronizado ☁')}
   else if((x._ts||0)<(S._ts||0))push();
   else setST('Guardado ☁')}
  catch(e){setST('Sin conexión')}}
@@ -158,7 +191,7 @@ function acc(){return `<div class="card"><h2>Mi cuenta</h2><p class="mut">${esc(
  <input type="file" id="imp" accept=".json,application/json" hidden onchange="importD(this.files[0])">
  <p class="mut" id="am"></p><p class="mut">Tus datos se guardan en este dispositivo y se sincronizan con tu cuenta cuando hay internet.</p></div>`}
 function exportD(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mi-navidad-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function importD(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.subjects||!o.tasks||!o.exams)throw 0;S=o;save();render();$('am').textContent='Copia importada ✓'}catch(e){$('am').textContent='Ese archivo no parece una copia válida.'}};r.readAsText(f)}
+function importD(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.subjects||!o.tasks||!o.exams)throw 0;S=mig(o);save();render();$('am').textContent='Copia importada ✓'}catch(e){$('am').textContent='Ese archivo no parece una copia válida.'}};r.readAsText(f)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 addEventListener('online',()=>{pending?push():pull()});setInterval(()=>{if(!document.hidden)pull()},30000);
 
@@ -175,10 +208,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 
 const sub=id=>S.subjects.find(s=>s.id==id),hue=s=>HUES[s.c%6];
 const topic=t=>{const s=sub(t.sid);return s&&s.topics.find(x=>x.id==t.tid)};
-const isDone=t=>!!(topic(t)||{})[t.type];
-const stOf=t=>{const p=topic(t)||{};return p[t.type]?'done':p[t.type+'H']?'half':'pend'};
+const isDone=t=>t.st=='done';
+const stOf=t=>t.st||'pend';
 const setTS=(p,k,q)=>{p[k]=q=='done';p[k+'H']=q=='half'};
-const setS=(id,q)=>{const t=S.tasks.find(x=>x.id==id),p=t&&topic(t);if(p)setTS(p,t.type,q)};
+const setS=(id,q)=>{const t=S.tasks.find(x=>x.id==id),p=t&&topic(t);if(!t)return;const prev=stOf(t),k=t.type;t.st=q;if(!p)return;
+ const o=S.tasks.filter(x=>x.id!=t.id&&x.sid==t.sid&&x.tid==t.tid&&x.type==k);
+ if(q=='done')setTS(p,k,'done');
+ else{if(prev=='done'&&!o.some(x=>x.st=='done'))setTS(p,k,'pend');
+  if(q=='half'&&!p[k])setTS(p,k,'half');
+  else if(q=='pend'&&p[k+'H']&&!o.some(x=>x.st=='half'))setTS(p,k,'pend')}};
 const cyc=(sid,tid,k)=>go(()=>{const p=sub(sid).topics.find(x=>x.id==tid);setTS(p,k,p[k]?'pend':p[k+'H']?'done':'half')});
 const ini=n=>{const w=n.split(/\s+/).filter(x=>x&&!/^(de|del|la|las|el|los|y|e|en|a|para|por|con|o|u)$/i.test(x));if(!w.length)return n.slice(0,3).toUpperCase();return (w.length==1?w[0].slice(0,3):w.map(x=>x[0]).join('').slice(0,4)).toUpperCase()};
 const isFree=k=>!!(S.days[k]&&S.days[k].free);
@@ -206,27 +244,30 @@ function mv(d){ANIM=d>0?'sl':'sr';M=new Date(M.getFullYear(),M.getMonth()+d,1);r
 function addEx(){const s=$('exS').value,d=$('exD').value;if(s&&d)go(()=>{S.exams.push({id:uid(),sid:s,date:d});EXF=false})}
 const $=id=>document.getElementById(id);
 
+function pick(id){SEL=id;MENU=EDT=ADDT=DELC=false;render()}
 function subs(){
  if(!sub(SEL))SEL=S.subjects[0]&&S.subjects[0].id;const s=sub(SEL);
- let h=`<div class="row" style="margin-bottom:12px">${S.subjects.map(x=>`<button class="pill${x.id==SEL?' on':''}" style="--h:${hue(x)}" onclick="SEL='${x.id}';render()">${esc(x.name)}</button>`).join('')}</div>
- <div class="card row"><input class="nm" id="newS" placeholder="Nombre de la nueva asignatura"><button class="btn" onclick="addS()">Añadir asignatura</button></div>`;
+ let h=`<div class="chips">${S.subjects.map(x=>`<button class="chip${x.id==SEL?' on':''}" style="--h:${hue(x)}" onclick="pick('${x.id}')">${esc(x.name)}</button>`).join('')}<button class="chip add1" onclick="NEWS=!NEWS;render()" aria-label="Nueva asignatura">${NEWS?'×':'＋'}</button></div>`;
+ if(NEWS)h+=`<div class="fm" style="margin:0 0 10px"><div class="row"><input class="nm" id="newS" placeholder="Nombre de la asignatura" onkeydown="if(event.key=='Enter')addS()"><button class="btn" onclick="addS()">Crear</button></div></div>`;
  if(!s)return h+'<p class="mut">Aún no tienes asignaturas. Crea la primera ✿</p>';
- const fin=s.topics.filter(t=>t.notes&&t.study).length;
- return h+`<div class="card" style="--h:${hue(s)}"><div class="row"><input class="nm" value="${esc(s.name)}" oninput="s_('${s.id}').name=this.value;save()" onchange="render()" aria-label="Nombre de la asignatura"><button class="btn ghost" onclick="go(()=>delS('${s.id}'))">Eliminar</button></div>
- <div class="row" style="margin:10px 0">${HUES.map((hh,i)=>`<button class="sw${s.c%6==i?' on':''}" style="--h:${hh}" aria-label="Color ${i+1}" onclick="go(()=>s_('${s.id}').c=${i})"></button>`).join('')}</div>
- ${bar(pct(s),hue(s))}<p class="mut">${pct(s)}% · ${fin} de ${s.topics.length} temas terminados (apuntes y estudio) · ${s.topics.length-fin} pendientes · ${s.topics.reduce((a,t)=>a+!!t.notesH+!!t.studyH,0)} actividades a medias</p>
- ${s.topics.map(t=>`<div class="tp"><input class="nm" value="${esc(t.name)}" oninput="s_('${s.id}').topics.find(x=>x.id=='${t.id}').name=this.value;save()" onchange="render()" aria-label="Nombre del tema">
-  ${['notes','study'].map(k=>{const q=t[k]?'done':t[k+'H']?'half':'pend';return `<button class="stb ${q}" onclick="cyc('${s.id}','${t.id}','${k}')" aria-label="${k=='notes'?'Apuntes':'Estudio'}: ${q=='done'?'hecho':q=='half'?'a medias':'pendiente'}">${q=='done'?'✓':q=='half'?'◐':'○'} ${k=='notes'?'Apuntes':'Estudiado'}</button>`}).join('')}
-  <button class="x" aria-label="Eliminar tema" onclick="go(()=>delT('${s.id}','${t.id}'))">×</button></div>`).join('')}
- <p class="mut">Toca para cambiar: ○ pendiente → ◐ a medias → ✓ hecho.</p>
- <div class="row" style="margin-top:12px"><input class="nm" id="newT" placeholder="Nuevo tema"><button class="btn" onclick="addT()">Añadir tema</button></div>
- <div class="row" style="margin-top:8px"><input type="number" id="nT" min="1" max="60" value="5" style="width:80px" aria-label="Cantidad"><button class="btn ghost" onclick="addN()">Crear varios temas (Tema 1, Tema 2…)</button></div></div>`}
+ const T=s.topics,fin=T.filter(t=>t.notes&&t.study).length,hf=T.filter(t=>!(t.notes&&t.study)&&(t.notesH||t.studyH)).length;
+ const ind=(t,k)=>{const q=t[k]?'done':t[k+'H']?'half':'pend';return `<button class="ind ${q}" onclick="cyc('${s.id}','${t.id}','${k}')" aria-label="${k=='notes'?'Apuntes':'Estudio'} de ${esc(t.name)}: ${q=='done'?'hecho':q=='half'?'a medias':'pendiente'}">${q=='done'?'✓':q=='half'?'◐':'○'}</button>`};
+ const menu=`<div class="menu"><input class="nm" value="${esc(s.name)}" oninput="s_('${s.id}').name=this.value;save()" onchange="render()" aria-label="Nombre de la asignatura">
+  <div class="row" style="gap:6px">${HUES.map((hh,i)=>`<button class="sw${s.c%6==i?' on':''}" style="--h:${hh}" aria-label="Color ${i+1}" onclick="go(()=>s_('${s.id}').c=${i})"></button>`).join('')}</div>
+  <div class="row"><button class="add${EDT?' on':''}" onclick="EDT=!EDT;render()">✎ ${EDT?'Terminar edición':'Editar temas'}</button><button class="add dng" onclick="${DELC?`go(()=>{delS('${s.id}');MENU=EDT=DELC=false})`:'DELC=true;render()'}">${DELC?'¿Seguro? Eliminar':'Eliminar asignatura'}</button></div></div>`;
+ return h+`<div class="sc" style="--h:${hue(s)}"><div class="sh"><h3>${esc(s.name)}</h3><span class="pc">${pct(s)}%</span><button class="dots3" aria-label="Opciones de la asignatura" onclick="MENU=!MENU;if(!MENU)EDT=DELC=false;render()">⋯</button></div>
+ ${bar(pct(s),hue(s)).replace('class="bar"','class="bar thin"')}
+ <div class="stl"><span>✓ ${fin} terminados</span><span>○ ${T.length-fin-hf} pendientes</span><span>◐ ${hf} a medias</span></div>
+ ${MENU?menu:''}
+ ${T.length?`<div class="tr th${EDT?' ed':''}"><span></span><span>Apuntes</span><span>Estudio</span>${EDT?'<span></span>':''}</div>`:''}
+ ${T.map(t=>EDT?`<div class="tr ed"><input class="tn" value="${esc(t.name)}" oninput="s_('${s.id}').topics.find(x=>x.id=='${t.id}').name=this.value;save()" onchange="render()" aria-label="Nombre del tema">${ind(t,'notes')}${ind(t,'study')}<button class="x" aria-label="Eliminar tema" onclick="go(()=>delT('${s.id}','${t.id}'))">×</button></div>`:`<div class="tr${t.notes&&t.study?' fin':''}"><span class="tn">${esc(t.name)}</span>${ind(t,'notes')}${ind(t,'study')}</div>`).join('')}
+ ${ADDT?`<div class="fm"><div class="row"><input class="nm" id="newT" placeholder="Nombre del tema" onkeydown="if(event.key=='Enter')addT()"><button class="btn" onclick="addT()">Guardar</button></div><div class="row" style="margin-top:6px"><span class="mut">o crear varios:</span><input type="number" id="nT" min="1" max="60" value="5" aria-label="Cantidad"><button class="btn ghost" onclick="addN()">Crear</button><button class="add" onclick="ADDT=false;render()">Cancelar</button></div></div>`:`<button class="add" style="margin-top:6px" onclick="ADDT=true;render()">+ Añadir tema</button>`}</div>`}
 const s_=id=>sub(id);
-function addS(){const v=$('newS').value.trim();if(!v)return;go(()=>{const s={id:uid(),name:v,c:S.subjects.length,topics:[]};S.subjects.push(s);SEL=s.id})}
+function addS(){const v=$('newS').value.trim();if(!v)return;go(()=>{const s={id:uid(),name:v,c:S.subjects.length,topics:[]};S.subjects.push(s);SEL=s.id;NEWS=false;MENU=EDT=ADDT=DELC=false})}
 function delS(id){S.subjects=S.subjects.filter(s=>s.id!=id);S.exams=S.exams.filter(e=>e.sid!=id);S.tasks=S.tasks.filter(t=>t.sid!=id)}
 function delT(sid,tid){const s=sub(sid);s.topics=s.topics.filter(t=>t.id!=tid);S.tasks=S.tasks.filter(t=>!(t.sid==sid&&t.tid==tid))}
-function addT(){const v=$('newT').value.trim();if(v)go(()=>sub(SEL).topics.push({id:uid(),name:v,notes:false,study:false}))}
-function addN(){const n=Math.min(60,+$('nT').value||0);go(()=>{const s=sub(SEL);for(let i=0;i<n;i++)s.topics.push({id:uid(),name:'Tema '+(s.topics.length+1),notes:false,study:false})})}
+function addT(){const v=$('newT').value.trim();if(v)go(()=>{sub(SEL).topics.push({id:uid(),name:v,notes:false,study:false});ADDT=false})}
+function addN(){const n=Math.min(60,+$('nT').value||0);go(()=>{const s=sub(SEL);for(let i=0;i<n;i++)s.topics.push({id:uid(),name:'Tema '+(s.topics.length+1),notes:false,study:false});ADDT=false})}
 
 function pro(){
  const L=live(),d=L.filter(isDone).length,hf=L.filter(t=>stOf(t)=='half').length,all=S.subjects.reduce((a,s)=>a+2*s.topics.length,0),got=S.subjects.reduce((a,s)=>a+s.topics.reduce((b,t)=>b+t.notes+t.study,0),0),g=all?Math.round(got/all*100):0;
@@ -252,12 +293,12 @@ function dayM(){
 function addTask(b){const d=DR[b];if(!d.sid||!d.tid){d.err='Elige asignatura y tema.';return render()}
  const type=d.type||'study';
  if(S.tasks.some(t=>t.date==DAY&&t.block==b&&t.sid==d.sid&&t.tid==d.tid&&t.type==type)){d.err='Esa tarea ya está en este bloque.';return render()}
- go(()=>{S.tasks.push({id:uid(),date:DAY,block:b,sid:d.sid,tid:d.tid,type});DR[b]={}})}
+ go(()=>{S.tasks.push({id:uid(),date:DAY,block:b,sid:d.sid,tid:d.tid,type,st:'pend'});DR[b]={}})}
 function render(){
- const sc=$('modal').firstElementChild?$('modal').firstElementChild.scrollTop:0;
+ const cs=document.querySelector('.chips'),csl=cs?cs.scrollLeft:0;const sc=$('modal').firstElementChild?$('modal').firstElementChild.scrollTop:0;
  ['cal','sub','pro','acc'].forEach(v=>$('n-'+v).classList.toggle('on',V==v));
  $('app').innerHTML=!READY?'<p class="mut">Cargando…</p>':!USER?auth():V=='cal'?cal():V=='sub'?subs():V=='pro'?pro():acc();
- $('modal').innerHTML=dayM();if($('modal').firstElementChild)$('modal').firstElementChild.scrollTop=sc}
+ $('modal').innerHTML=dayM();if($('modal').firstElementChild)$('modal').firstElementChild.scrollTop=sc;const c2=document.querySelector('.chips');if(c2)c2.scrollLeft=csl}
 render();
 (async()=>{try{const r=await SB.auth.getSession();USER=r.data.session?r.data.session.user:null}catch(e){}READY=true;render();if(USER)pull()})();
 </script>
