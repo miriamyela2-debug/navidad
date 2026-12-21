@@ -255,6 +255,33 @@ textarea{width:100%;min-height:54px;border:1.5px solid var(--line);background:va
 .eov{position:fixed;inset:0;background:var(--ov);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .esh{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}
 @media(min-width:640px){.eov{align-items:center}.esh{border-radius:24px}}
+
+#mg .eov{z-index:30}
+.mi{background:var(--card);border-radius:14px;padding:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}
+.mic{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:hsl(var(--ch) 70% var(--l));flex:none;font-size:16px}
+.sws{display:flex;gap:6px;flex-wrap:wrap}.sws .sw{width:24px;height:24px}
+.ics{display:flex;gap:4px;flex-wrap:wrap}
+.ico{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-size:15px;padding:0}.ico.on{border-color:var(--acc);background:var(--soft)}
+.zm{margin-left:auto;display:flex;gap:4px;margin-right:6px}
+.tb.tc{box-sizing:border-box;border:1px solid var(--card)}
+.tb.tc.cl{background:hsl(var(--h) 55% var(--l));cursor:pointer;opacity:1}
+.tb.tc.cl.md{box-shadow:inset 0 0 0 2px hsl(40 90% 60%)}
+.tb.tc.cl.xt{box-shadow:inset 0 0 0 1.5px hsl(270 60% 70%)}
+.tk-i,.ci{color:hsl(var(--ch,var(--h)) 45% var(--pcL))}
+.ci{grid-area:c;font-size:13px;line-height:1}
+.tk-tag{background:hsl(var(--ch,var(--h)) 65% calc(var(--l) - 6%));text-transform:uppercase;letter-spacing:.4px;font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tk-tag.cls{background:hsl(var(--h) 55% 42%);color:#fff}
+.tg2{display:none;font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-right:5px;color:var(--ink);opacity:.85}
+.z-sm .tg2{display:inline}.z-sm .tk-tag{display:none}
+.hl.hf{border-top-style:dashed;opacity:.45}
+.tb.z-xxs{display:flex;align-items:center;padding:0 6px;gap:5px}
+.z-xxs .tk-m{display:flex;min-width:0;flex:1}
+.z-xxs .tk-t{font-size:10.5px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+.z-xxs .t-s{display:inline}.z-xxs .t-l,.z-xxs .tk-i,.z-xxs .sb,.z-xxs .ci,.z-xxs .tk-act,.z-xxs .tk-tag,.z-xxs .tk-s,.z-xxs .tk-time,.z-xxs .rz{display:none}
+.z-xs .ci,.z-sm .ci{font-size:12px}
+.z-xs .tk-tag{display:none}
+.z-xs .tk-t{font-size:12px}
+.nar .tg2{display:none}
 </style>
 </head>
 <body>
@@ -264,6 +291,7 @@ textarea{width:100%;min-height:54px;border:1.5px solid var(--line);background:va
 <main id="app"></main>
 </div>
 <div id="modal" onclick="if(event.target.id=='modal')closeDay()"></div>
+<div id="mg"></div>
 <script src="supabase.js"></script>
 <script>
 const K='estudio-navidad-v1',HUES=[335,270,160,20,210,50],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -279,6 +307,14 @@ const SB=supabase.createClient('https://akywfdpioqkqzvpebkof.supabase.co','sb_pu
 let USER=null,READY=false,pushT=null,pending=false,AMSG='';
 const setST=t=>{const e=document.getElementById('st');if(e)e.textContent=t};
 function mig(o){
+ const SC=[['study','Estudiar',210,'☰','topic'],['notes','Hacer apuntes',270,'✎','topic'],['review','Repasar',335,'↻','topic'],['ejer','Hacer ejercicios',160,'✚','topic'],['leer','Leer',50,'▤','free'],['exam','Preparar exámenes',0,'★','free'],['work','Trabajos universitarios',300,'⚑','job'],['tut','Tutorías',20,'✉','free'],['dep','Deporte',160,'⚽','free'],['com','Comidas',50,'☕','free'],['des','Descanso',210,'☾','free'],['rec','Recados',20,'✂','free'],['personal','Otras actividades personales',335,'♡','free']];
+ const SK=[['ct-teo','Teoría',210,'▣'],['ct-pra','Práctica',160,'✚'],['ct-lab','Laboratorio',270,'⚙'],['ct-sem','Seminario',335,'☰'],['ct-tut','Tutoría',20,'✉'],['ct-otr','Otro',300,'•'],['ct-cli','Prácticas clínicas',0,'♡'],['ct-prb','Grupos de problemas',50,'✎'],['ct-pre','Presentaciones',210,'★'],['ct-exa','Exámenes',0,'⚑'],['ct-rec','Recuperaciones',20,'↻']];
+ if(!o.cats)o.cats=SC.map(a=>({id:a[0],name:a[1],h:a[2],ic:a[3],mode:a[4]}));
+ if(!o.ctypes)o.ctypes=SK.map(a=>({id:a[0],name:a[1],h:a[2],ic:a[3]}));
+ const fixK=x=>{if(x.kind!==undefined&&!o.ctypes.some(c=>c.id==x.kind)){let c=o.ctypes.find(c=>c.name.toLowerCase()==String(x.kind).toLowerCase());if(!c){c={id:'ct'+uid(),name:String(x.kind),h:270,ic:'▣'};o.ctypes.push(c)}x.kind=c.id}};
+ Object.values(o.tpl||{}).flat().forEach(fixK);(o.cls||[]).forEach(fixK);
+ (o.tasks||[]).forEach(t=>{if(!t.cat)t.cat=t.wid?'work':t.tid?(t.type||'study'):'personal'});
+
  o.courses=o.courses||[];(o.jobs||[]).forEach(j=>{if(!j.prio)j.prio='media'});o.tpl=o.tpl||{};o.cls=o.cls||[];o.per=o.per||[];o.jobs=o.jobs||[];
  if(!o.courses.length)o.courses.push({id:'c1',name:'3.º Ingeniería Biomédica',terms:{}});
  if(!o.cur||!o.courses.some(c=>c.id==o.cur.cid))o.cur={cid:o.courses[0].id,q:1};
@@ -314,7 +350,8 @@ async function logout(){try{await SB.auth.signOut()}catch(e){}try{localStorage.r
 function auth(){return `<div class="card" style="max-width:420px;margin:30px auto"><h2>Entra para sincronizar ♡</h2><p class="mut">Usa el mismo correo en todos tus dispositivos y verás siempre tu planificación.</p>
  <div class="row" style="flex-direction:column;align-items:stretch"><input type="email" id="aE" placeholder="Correo" autocomplete="email"><input type="password" id="aP" placeholder="Contraseña (mínimo 6)" autocomplete="current-password">
  <button class="btn" onclick="doAuth(false)">Entrar</button><button class="btn ghost" onclick="doAuth(true)">Crear cuenta</button></div><p class="mut" id="aM"></p></div>`}
-function acc(){return `<div class="card"><h2>Mi cuenta</h2><p class="mut">${esc(USER?USER.email:'')}</p>
+function acc(){return acc0()+perSection()}
+function acc0(){return `<div class="card"><h2>Mi cuenta</h2><p class="mut">${esc(USER?USER.email:'')}</p>
  <div class="row"><button class="btn ghost" onclick="exportD()">Exportar copia</button><button class="btn ghost" onclick="$('imp').click()">Importar copia</button><button class="btn" onclick="logout()">Cerrar sesión</button></div>
  <input type="file" id="imp" accept=".json,application/json" hidden onchange="importD(this.files[0])">
  <p class="mut" id="am"></p><p class="mut">Tus datos se guardan en este dispositivo y se sincronizan con tu cuenta cuando hay internet.</p></div>`}
@@ -339,7 +376,7 @@ const topic=t=>{const s=sub(t.sid);return s&&s.topics.find(x=>x.id==t.tid)};
 const isDone=t=>t.st=='done';
 const stOf=t=>t.st||'pend';
 const setTS=(p,k,q)=>{p[k]=q=='done';p[k+'H']=q=='half'};
-const setS=(id,q)=>{const t=S.tasks.find(x=>x.id==id),p=t&&topic(t);if(!t)return;const prev=stOf(t),k=t.type;t.st=q;if(!p)return;
+const setS=(id,q)=>{const t=S.tasks.find(x=>x.id==id),p=t&&topic(t);if(!t)return;const prev=stOf(t),k=t.type;t.st=q;if(!p||(k!='study'&&k!='notes'))return;
  const o=S.tasks.filter(x=>x.id!=t.id&&x.sid==t.sid&&x.tid==t.tid&&x.type==k);
  if(q=='done')setTS(p,k,'done');
  else{if(prev=='done'&&!o.some(x=>x.st=='done'))setTS(p,k,'pend');
@@ -447,7 +484,7 @@ function classes(k){const c=ctx(k),v=per(k),o=[];
   if(e){b.eid=e.id;if(e.cancel)b.cancel=1;else{TF.forEach(f=>{if(e[f]!==undefined)b[f]=e[f]});b.mod=1}}o.push(b)});
  S.cls.filter(z=>z.date==k&&!z.tid).forEach(e=>o.push(Object.assign({},e,{eid:e.id,extra:1,k})));
  return o.sort((a,b)=>a.start-b.start)}
-let TE=null,CNEW=false,CM=false,DELC2=false,SUBT='t',HS='sem',CF=null,AF=null,AP=null,JB=null,JN=null,JDEL=null;
+let MG=null,MGDEL=null,FC='all',FS='',TE=null,CNEW=false,CM=false,DELC2=false,SUBT='t',HS='sem',CF=null,AF=null,AP=null,JB=null,JN=null,JDEL=null;
 let WK=addD(today,1-dowOf(today));
 
 /* ================= progreso y calificaciones ================= */
@@ -456,27 +493,37 @@ function gview(){return `<div class="card"><h3>Calificaciones</h3>${S.courses.ma
 function pro(){const L=curS(),T=S.tasks.filter(t=>t.tid&&topic(t)&&!isFree(t.date)&&L.some(x=>x.id==t.sid));
  const d=T.filter(isDone).length,hf=T.filter(t=>stOf(t)=='half').length,all=L.reduce((a,x)=>a+2*x.topics.length,0),got=L.reduce((a,x)=>a+x.topics.reduce((b,t)=>b+t.notes+t.study,0),0),g=all?Math.round(got/all*100):0;
  return ctxBar()+`<div class="card"><h2>Preparación global: ${g}%</h2>${bar(g,330)}<p class="mut">Tareas de estudio: ${d} hechas · ${hf} a medias · ${T.length-d-hf} pendientes</p></div>
- <div class="g2">${L.map(x=>{const f=x.topics.filter(t=>t.notes&&t.study).length,ts=T.filter(t=>t.sid==x.id),td=ts.filter(isDone).length,th=ts.filter(t=>stOf(t)=='half').length;return `<div class="card" style="--h:${hue(x)};background:hsl(${hue(x)} 80% var(--l))"><h3>${esc(x.name)}</h3><h2 style="margin:6px 0">${pct(x)}%</h2>${bar(pct(x),hue(x))}<p>${f} temas terminados · ${x.topics.length-f} pendientes<br>Apuntes: ${x.topics.filter(t=>t.notes).length}/${x.topics.length} · Estudio: ${x.topics.filter(t=>t.study).length}/${x.topics.length}<br>Tareas: ${td} hechas · ${th} a medias · ${ts.length-td-th} pendientes</p></div>`}).join('')||'<p class="mut">No hay asignaturas en este cuatrimestre.</p>'}</div>`+gview()}
+ <div class="g2">${L.map(x=>{const f=x.topics.filter(t=>t.notes&&t.study).length,ts=T.filter(t=>t.sid==x.id),td=ts.filter(isDone).length,th=ts.filter(t=>stOf(t)=='half').length;return `<div class="card" style="--h:${hue(x)};background:hsl(${hue(x)} 80% var(--l))"><h3>${esc(x.name)}</h3><h2 style="margin:6px 0">${pct(x)}%</h2>${bar(pct(x),hue(x))}<p>${f} temas terminados · ${x.topics.length-f} pendientes<br>Apuntes: ${x.topics.filter(t=>t.notes).length}/${x.topics.length} · Estudio: ${x.topics.filter(t=>t.study).length}/${x.topics.length}<br>Tareas: ${td} hechas · ${th} a medias · ${ts.length-td-th} pendientes</p></div>`}).join('')||'<p class="mut">No hay asignaturas en este cuatrimestre.</p>'}</div>`+gview()+cview()}
 
 /* ================= tareas: información, estado ================= */
-function tinfo(t){if(t.wid){const j=S.jobs.find(x=>x.id==t.wid)||{},x=sub(j.sid);return{ic:'⚑',a:j.name||'Trabajo',b:t.title||'',h:x?hue(x):270,main:t.title||'Sesión de trabajo',ms:t.title||'Sesión de trabajo',s1:(j.name||'Trabajo')+(x?' · '+x.name:''),tag:'Trabajo'}}
- if(t.tid){const x=sub(t.sid),p=topic(t)||{};return{ic:t.type=='notes'?'✎':'☰',a:(x?ini(x.name)+' · ':'')+(p.name||''),b:TL[t.type]||'',h:x?hue(x):330,main:p.name||'',ms:(x?ini(x.name)+' · ':'')+(p.name||''),s1:x?x.name:'',tag:TL[t.type]||''}}
- const x=sub(t.sid);return{ic:'♡',a:t.title||'Tarea',b:x?x.name:'',h:x?hue(x):300,main:t.title||'Tarea',ms:t.title||'Tarea',s1:x?x.name:'',tag:'Personal'}}
+const CH=[335,270,210,160,50,20,0,300];
+const ICONS=['✎','☰','↻','✚','★','♡','♪','☕','☼','☾','⚑','⌂','❀','✂','✉','⚽','▤','✦','⚙','▣'];
+const FBC={id:'?',name:'Sin categoría',h:300,ic:'•',mode:'free'};
+const catById=id=>S.cats.find(c=>c.id==id);
+const catOf=t=>catById(t.cat)||(t.wid?catById('work'):t.tid?catById(t.type):null)||FBC;
+const ctyOf=id=>S.ctypes.find(c=>c.id==id)||{id:'',name:'Sin tipo',h:270,ic:'▣'};
+const ctn=id=>ctyOf(id).name;
+function tinfo(t){const c=catOf(t),x=sub(t.sid);let main,s1,h;
+ if(t.wid){const j=S.jobs.find(y=>y.id==t.wid)||{},y=sub(j.sid);main=t.title||'Sesión de trabajo';s1=(j.name||'Trabajo')+(y?' · '+y.name:'');h=y?hue(y):c.h}
+ else if(t.tid){const p=topic(t)||{};main=x?x.name:(p.name||'');s1=x?(p.name||''):'';h=x?hue(x):c.h}
+ else{main=t.title||c.name;s1=x?x.name:'';h=x?hue(x):c.h}
+ const ms=t.wid?main:t.tid?[c.name,x?ini(x.name):'',(topic(t)||{}).name].filter(Boolean).join(' · '):main;
+ return{ic:c.ic,h,ch:c.h,main,s1,tag:c.name,ms,a:main,b:s1}}
 const cycT=id=>{const t=S.tasks.find(x=>x.id==id),q=stOf(t);setS(id,t.tid?{pend:'half',half:'done',done:'pend'}[q]:(q=='done'?'pend':'done'))};
 const tg=id=>{const t=S.tasks.find(x=>x.id==id);t.st=t.st=='done'?'pend':'done'};
 const sbtn=t=>{const q=stOf(t);return `<button class="sb ${q}" onclick="go(()=>cycT('${t.id}'))" aria-label="Cambiar estado">${q=='done'?'✓':q=='half'?'◐':''}</button>`};
 const delTk=id=>go(()=>{S.tasks=S.tasks.filter(x=>x.id!=id)});
 const sline=(t,I)=>[I.s1,t.block&&t.start==null?(t.block=='am'?'mañana':'tarde'):'',stOf(t)=='half'?'a medias':''].filter(Boolean).join(' · ');
-function ocard(t){const I=tinfo(t);return `<div class="tc oc${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="--h:${I.h}">${sbtn(t)}<div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">${I.ic}</span>${esc(I.main)}</b><span class="tk-s">${esc(sline(t,I))}</span></div><span class="tk-act"><button class="ib" aria-label="Editar" onclick="openTE('${t.id}')">✎</button><button class="ib" aria-label="Eliminar" onclick="delTk('${t.id}')">×</button></span></div>`}
+function ocard(t){const I=tinfo(t);return `<div class="tc oc${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="--h:${I.h};--ch:${I.ch}">${sbtn(t)}<div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">${I.ic}</span>${esc(I.main)}</b><span class="tk-s"><span class="tg2" style="display:inline">${esc(I.tag)}</span>${esc(sline(t,I))}</span></div><span class="tk-act"><button class="ib" aria-label="Editar" onclick="openTE('${t.id}')">✎</button><button class="ib" aria-label="Eliminar" onclick="delTk('${t.id}')">×</button></span></div>`}
 const togJob=id=>{const j=job(id);if(j.st=='done'){j.st=j.prev&&j.prev!='done'?j.prev:'pend'}else{j.prev=j.st;j.st='done'}};
 function goJob(id){DAY=null;CF=null;AF=null;TE=null;V='tra';JB=id;JDEL=null;render()}
-function dcard(j){const x=sub(j.sid),d=j.st=='done';return `<div class="tc oc due${d?' dn':''}" style="--h:${x?hue(x):270}" onclick="goJob('${j.id}')"><button class="sb ${d?'done':''}" aria-label="${d?'Marcar el trabajo como pendiente':'Marcar el trabajo como terminado'}" onclick="event.stopPropagation();go(()=>togJob('${j.id}'))">${d?'✓':''}</button><div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">⚑</span>Entrega: ${esc(j.name)}</b><span class="tk-s">${esc(['Fecha de entrega',x&&x.name,'Prioridad '+(PRI[j.prio||'media']||'').toLowerCase(),d?'':'por organizar'].filter(Boolean).join(' · '))}</span></div><span></span></div>`}
+function dcard(j){const x=sub(j.sid),d=j.st=='done';return `<div class="tc oc due${d?' dn':''}" style="--h:${x?hue(x):270};--ch:${(catById('work')||FBC).h}" onclick="goJob('${j.id}')"><button class="sb ${d?'done':''}" aria-label="${d?'Marcar el trabajo como pendiente':'Marcar el trabajo como terminado'}" onclick="event.stopPropagation();go(()=>togJob('${j.id}'))">${d?'✓':''}</button><div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">⚑</span>Entrega: ${esc(j.name)}</b><span class="tk-s">${esc(['Fecha de entrega',x&&x.name,'Prioridad '+(PRI[j.prio||'media']||'').toLowerCase(),d?'':'por organizar'].filter(Boolean).join(' · '))}</span></div><span></span></div>`}
 const examCard=e=>{const x=sub(e.sid),l=left(e.date),fn=x.topics.filter(t=>t.notes&&t.study).length;return `<div class="xcard" style="--h:${hue(x)}"><span class="ini">${esc(ini(x.name))}</span><div><b>Examen: ${esc(x.name)}</b><br><span>${l<0?'Examen ya realizado':l==0?'¡Es hoy!':'Faltan '+l+(l==1?' día':' días')} · ${pct(x)}% preparado · ${fn}/${x.topics.length} temas terminados</span></div></div>`};
 
 /* ================= clases: filas y editor ================= */
-function crow(c){const x=sub(c.sid);return `<div class="cr${c.cancel?' cx':''}${c.mod?' md':''}${c.extra?' xt':''}" style="--h:${x?hue(x):270}" onclick="openCF('${c.k}','${c.tid||''}','${c.eid||''}')"><b>${hm(c.start)}–${hm(c.end)}</b><span class="cn">${esc(x?x.name:'Clase')}</span>${c.cancel?'<em>Cancelada</em>':c.mod?'<em>Cambiada</em>':c.extra?'<em>Extra</em>':''}<small>${[c.room,c.kind,c.group&&('Gr. '+c.group),c.prof].filter(Boolean).map(esc).join(' · ')}</small></div>`}
-const blankO=sid=>({sid:sid||'',start:540,end:660,room:'',prof:'',kind:'Teoría',group:''});
-function openCF(k,tid,eid){const c=classes(k).find(x=>(tid&&x.tid==tid)||(!tid&&eid&&x.eid==eid));if(!c)return;CF={mode:'day',k,tid:c.tid,eid:c.eid,extra:!!c.extra,cancel:!!c.cancel,o:{sid:c.sid,start:c.start,end:c.end,room:c.room||'',prof:c.prof||'',kind:c.kind||'Teoría',group:c.group||''}};render()}
+function crow(c){const x=sub(c.sid);return `<div class="cr${c.cancel?' cx':''}${c.mod?' md':''}${c.extra?' xt':''}" style="--h:${x?hue(x):270}" onclick="openCF('${c.k}','${c.tid||''}','${c.eid||''}')"><b>${hm(c.start)}–${hm(c.end)}</b><span class="cn">${esc(x?x.name:'Clase')}</span>${c.cancel?'<em>Cancelada</em>':c.mod?'<em>Cambiada</em>':c.extra?'<em>Extra</em>':''}<small>${[c.room,ctn(c.kind),c.group&&('Gr. '+c.group),c.prof].filter(Boolean).map(esc).join(' · ')}</small></div>`}
+const blankO=sid=>({sid:sid||'',start:540,end:660,room:'',prof:'',kind:(S.ctypes[0]||{}).id||'',group:''});
+function openCF(k,tid,eid){const c=classes(k).find(x=>(tid&&x.tid==tid)||(!tid&&eid&&x.eid==eid));if(!c)return;CF={mode:'day',k,tid:c.tid,eid:c.eid,extra:!!c.extra,cancel:!!c.cancel,o:{sid:c.sid,start:c.start,end:c.end,room:c.room||'',prof:c.prof||'',kind:c.kind||(S.ctypes[0]||{}).id||'',group:c.group||''}};render()}
 function newCls(k){CF={mode:'day',k,extra:1,isNew:1,o:blankO((subsFor(k)[0]||{}).id)};render()}
 function newTpl(){CF={mode:'tpl',isNew:1,o:Object.assign({dow:1},blankO((curS()[0]||{}).id))};render()}
 function editTpl(id){const x=tplAll().find(z=>z.id==id);CF={mode:'tpl',id,o:Object.assign({},x)};render()}
@@ -487,7 +534,7 @@ function cfForm(){const o=CF.o,L=CF.mode=='tpl'?curS():subsFor(CF.k);
  <select onchange="CF.o.sid=this.value" aria-label="Asignatura"><option value="">Asignatura</option>${L.map(x=>`<option value="${x.id}"${x.id==o.sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
  <input type="time" value="${hm(o.start)}" oninput="CF.o.start=mm(this.value)" aria-label="Inicio"><input type="time" value="${hm(o.end)}" oninput="CF.o.end=mm(this.value)" aria-label="Fin">
  <input placeholder="Aula" value="${esc(o.room||'')}" oninput="CF.o.room=this.value"><input placeholder="Profesor (opcional)" value="${esc(o.prof||'')}" oninput="CF.o.prof=this.value">
- <select onchange="CF.o.kind=this.value" aria-label="Tipo">${KINDS.map(x=>`<option${x==o.kind?' selected':''}>${x}</option>`).join('')}</select><input placeholder="Grupo (opcional)" value="${esc(o.group||'')}" oninput="CF.o.group=this.value"></div>
+ <select onchange="CF.o.kind=this.value" aria-label="Tipo de clase">${S.ctypes.map(x=>`<option value="${x.id}"${x.id==o.kind?' selected':''}>${esc(x.ic+' '+x.name)}</option>`).join('')}</select><button class="add" onclick="MG='ct';render()" aria-label="Gestionar tipos de clase">⚙ Tipos</button><input placeholder="Grupo (opcional)" value="${esc(o.group||'')}" oninput="CF.o.group=this.value"></div>
  ${CF.err?`<p class="mut">${CF.err}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn" onclick="saveCF()">Guardar</button><button class="btn ghost" onclick="CF=null;render()">Cerrar</button>${acts}</div></div>`}
 function saveCF(){const o=CF.o;if(!o.sid)return cferr('Elige la asignatura.');if(o.end<=o.start)return cferr('La hora de fin debe ser posterior a la de inicio.');
  go(()=>{
@@ -503,40 +550,44 @@ const delExtra=()=>go(()=>{S.cls=S.cls.filter(z=>z.id!=CF.eid);CF=null});
 const delTpl=id=>go(()=>{Object.keys(S.tpl).forEach(k=>S.tpl[k]=S.tpl[k].filter(x=>x.id!=id));S.cls=S.cls.filter(e=>e.tid!=id);CF=null});
 
 /* ================= actividades del día ================= */
-const newAF=timed=>{AF={kind:timed?'study':'personal',timed,start:540,end:600,type:'study'};render()};
+const newAF=timed=>{AF={cat:timed?'study':'personal',timed,start:540,end:600};render()};
 const af=m=>{AF.err=m;render()};
-function afForm(){const a=AF,L=subsFor(DAY),x=sub(a.sid),J=S.jobs.filter(j=>j.st!='done'),opt=(v,l,sel)=>`<option value="${v}"${sel?' selected':''}>${l}</option>`;
- return `<div class="fm"><div class="row"><select onchange="AF.kind=this.value;render()" aria-label="Tipo de actividad">${opt('study','Estudio',a.kind=='study')}${opt('work','Trabajo',a.kind=='work')}${opt('personal','Personal',a.kind=='personal')}</select>
+function afForm(){const a=AF,c=catById(a.cat)||S.cats[0];if(!c)return '<p class="mut">No hay categorías. Crea una en ⚙.</p>';const L=subsFor(DAY),x=sub(a.sid),J=S.jobs.filter(j=>j.st!='done'),opt=(v,l,sel)=>`<option value="${v}"${sel?' selected':''}>${l}</option>`;
+ const sopt=`${opt('','Sin asignatura',!a.sid)}${L.map(y=>opt(y.id,esc(y.name),y.id==a.sid)).join('')}`;
+ return `<div class="fm"><div class="row"><select onchange="AF.cat=this.value;render()" aria-label="Categoría">${S.cats.map(k=>opt(k.id,esc(k.ic+' '+k.name),k.id==c.id)).join('')}</select><button class="add" onclick="MG='cats';render()" aria-label="Gestionar categorías">⚙</button>
  <select onchange="AF.timed=this.value=='1';render()" aria-label="Horario">${opt('1','Con hora',a.timed)}${opt('0','Sin hora (objetivo)',!a.timed)}</select></div>
- <div class="row" style="margin-top:6px">${a.kind=='study'?`<select onchange="AF.sid=this.value;AF.tid='';render()" aria-label="Asignatura">${opt('','Asignatura',!a.sid)}${L.map(y=>opt(y.id,esc(y.name),y.id==a.sid)).join('')}</select><select onchange="AF.tid=this.value" aria-label="Tema">${opt('','Tema',!a.tid)}${x?x.topics.map(t=>opt(t.id,esc(t.name),t.id==a.tid)).join(''):''}</select><select onchange="AF.type=this.value" aria-label="Actividad">${opt('study','Estudiar',a.type!='notes')}${opt('notes','Hacer apuntes',a.type=='notes')}</select>`
-  :a.kind=='work'?`<select onchange="AF.wid=this.value" aria-label="Trabajo">${opt('','Trabajo',!a.wid)}${J.map(j=>opt(j.id,esc(j.name),j.id==a.wid)).join('')}</select><input class="nm" placeholder="Qué voy a hacer" value="${esc(a.title||'')}" oninput="AF.title=this.value">`
-  :`<input class="nm" placeholder="Ej.: hacer deporte, imprimir apuntes…" value="${esc(a.title||'')}" oninput="AF.title=this.value"><select onchange="AF.sid=this.value" aria-label="Asignatura (opcional)">${opt('','Sin asignatura',!a.sid)}${L.map(y=>opt(y.id,esc(y.name),y.id==a.sid)).join('')}</select>`}</div>
- ${a.timed?`<div class="row" style="margin-top:6px"><input type="time" value="${hm(a.start)}" oninput="AF.start=mm(this.value)" aria-label="Inicio"><span class="mut">a</span><input type="time" value="${hm(a.end)}" oninput="AF.end=mm(this.value)" aria-label="Fin"></div>`:''}
+ <div class="row" style="margin-top:6px">${c.mode=='topic'?`<select onchange="AF.sid=this.value;AF.tid='';render()" aria-label="Asignatura">${opt('','Asignatura',!a.sid)}${L.map(y=>opt(y.id,esc(y.name),y.id==a.sid)).join('')}</select><select onchange="AF.tid=this.value" aria-label="Tema">${opt('','Tema',!a.tid)}${x?x.topics.map(t=>opt(t.id,esc(t.name),t.id==a.tid)).join(''):''}</select>`
+  :c.mode=='job'?`<select onchange="AF.wid=this.value" aria-label="Trabajo">${opt('','Trabajo',!a.wid)}${J.map(j=>opt(j.id,esc(j.name),j.id==a.wid)).join('')}</select><input class="nm" placeholder="Qué voy a hacer" value="${esc(a.title||'')}" oninput="AF.title=this.value">`
+  :`<input class="nm" placeholder="${esc(c.name)} (puedes escribir otro nombre)" value="${esc(a.title||'')}" oninput="AF.title=this.value"><select onchange="AF.sid=this.value" aria-label="Asignatura (opcional)">${sopt}</select>`}</div>
+ ${a.timed?`<div class="row" style="margin-top:6px"><input type="time" value="${hm(a.start)}" oninput="AF.start=mm(this.value)" aria-label="Inicio"><span class="mut">a</span><input type="time" value="${hm(a.end)}" oninput="AF.end=mm(this.value)" aria-label="Fin"></div><div class="row" style="margin-top:6px;gap:6px"><span class="mut">Duración</span>${[15,30,60,90,120,180].map(d=>`<button class="add" onclick="AF.end=Math.min(1440,AF.start+${d});render()">${d<60?d+' min':String(d/60).replace('.',',')+' h'}</button>`).join('')}</div>`:''}
  ${a.err?`<p class="mut">${a.err}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn" onclick="addAct()">Guardar</button><button class="btn ghost" onclick="AF=null;render()">Cancelar</button></div></div>`}
-function addAct(){const a=AF,k=DAY,t={id:uid(),date:k,st:'pend'};
- if(a.kind=='study'){if(!a.sid||!a.tid)return af('Elige asignatura y tema.');t.sid=a.sid;t.tid=a.tid;t.type=a.type||'study'}
- else if(a.kind=='work'){if(!a.wid)return af('Elige un trabajo.');t.wid=a.wid;t.title=(a.title||'').trim()||'Sesión de trabajo'}
- else{if(!(a.title||'').trim())return af('Escribe un título.');t.title=a.title.trim();if(a.sid)t.sid=a.sid}
+function addAct(){const a=AF,k=DAY,c=catById(a.cat)||S.cats[0],t={id:uid(),date:k,st:'pend',cat:c.id};
+ if(c.mode=='topic'){if(!a.sid||!a.tid)return af('Elige asignatura y tema.');t.sid=a.sid;t.tid=a.tid;t.type=c.id}
+ else if(c.mode=='job'){if(!a.wid)return af('Elige un trabajo.');t.wid=a.wid;t.title=(a.title||'').trim()||'Sesión de trabajo'}
+ else{t.title=(a.title||'').trim()||c.name;if(a.sid)t.sid=a.sid}
  if(a.timed){if(a.end<=a.start)return af('La hora de fin debe ser posterior a la de inicio.');t.start=a.start;t.end=a.end}
- if(t.tid&&S.tasks.some(x=>x.date==k&&x.sid==t.sid&&x.tid==t.tid&&x.type==t.type))return af('Esa tarea ya está en este día.');
+ if(t.tid&&S.tasks.some(x=>x.date==k&&x.sid==t.sid&&x.tid==t.tid&&x.type==t.type))return af('Esa actividad ya está en este día.');
  if(t.wid&&S.tasks.some(x=>x.wid==t.wid&&x.date==k&&x.title==t.title&&x.start==t.start))return af('Esa sesión ya existe en este día.');
  go(()=>{S.tasks.push(t);AF=null})}
 
 /* ================= línea temporal ================= */
-const HH=40,T0=420;
+let HH=56;const T0=420,ZS=[40,56,80];
+const zoom=d=>go(()=>{S.zoom=ZS[Math.max(0,Math.min(2,ZS.indexOf(S.zoom||56)+d))]});
 function lay(its){its.sort((a,b)=>a.s-b.s||b.e-a.e);const cl=[];let end=0;
  its.forEach(i=>{if(i.s>=end)cl.push([]);end=Math.max(end,i.e);cl[cl.length-1].push(i)});
  cl.forEach(g=>{const cols=[];g.forEach(i=>{let c=cols.findIndex(e=>e<=i.s);if(c<0){c=cols.length;cols.push(0)}cols[c]=i.e;i.c=c});g.forEach(i=>i.n=cols.length)})}
-function tline(k){const items=[];
+const szOf=ht=>ht<22?'xxs':ht<34?'xs':ht<90?'sm':ht<150?'md':'lg';
+function tline(k){HH=S.zoom||56;const items=[];
  classes(k).filter(c=>!c.cancel).forEach(c=>items.push({s:c.start,e:c.end,cls:c}));
  S.tasks.filter(t=>t.date==k&&t.start!=null).forEach(t=>items.push({s:t.start,e:t.end,t}));
- lay(items);let g='';for(let h=T0/60;h<=23;h++)g+=`<div class="hl" style="top:${(h*60-T0)/60*HH}px"><span>${pad(h)}:00</span></div>`;
- return `<div id="tl" style="height:${(1440-T0)/60*HH}px">${g}${items.map(i=>{const top=(Math.max(i.s,T0)-T0)/60*HH,ht=Math.max(20,(Math.min(i.e,1440)-Math.max(i.s,T0))/60*HH-2),pos=`top:${top}px;height:${ht}px;left:calc(44px + (100% - 48px)*${i.c}/${i.n});width:calc((100% - 48px)/${i.n} - 2px)`;
-  if(i.cls){const c=i.cls,x=sub(c.sid);return `<div class="tb cl${c.mod?' md':''}${c.extra?' xt':''}" style="${pos};--h:${x?hue(x):270}" onclick="openCF('${k}','${c.tid||''}','${c.eid||''}')"><b>${hm(c.start)}</b> ${esc(x?ini(x.name):'Clase')}<small>${esc(c.room||'')}</small></div>`}
-  return tcard(i.t,pos,ht,i.n)}).join('')}</div>`}
-
-function tcard(t,pos,ht,n){const I=tinfo(t),sz=ht<30?'xs':ht<90?'sm':ht<150?'md':'lg',d=t.end-t.start,dt=d%60?(d>=60?Math.floor(d/60)+' h ':'')+d%60+' min':(d/60)+' h',tm=hm(t.start)+'–'+hm(t.end);
- return `<div class="tb tc z-${sz}${sz=='md'||sz=='lg'?' zl':''}${n>1?' nar':''}${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="${pos};--h:${I.h}">${sbtn(t)}<div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">${I.ic}</span><span class="t-s" aria-hidden="true">${esc(I.ms)}</span><span class="t-l">${esc(I.main)}</span></b><span class="tk-s">${esc(sline(t,I))}</span></div><span class="tk-act"><button class="ib" aria-label="Editar actividad" onclick="openTE('${t.id}')">✎</button><button class="ib" aria-label="Eliminar actividad" onclick="delTk('${t.id}')">×</button></span><span class="tk-tag">${esc(I.tag)}</span><span class="tk-time"><span class="tx1">${hm(t.start)}</span><span class="tx2">${tm}</span><span class="tx3">${tm} · ${dt}</span></span><i class="rz"></i></div>`}
+ lay(items);let g='';for(let m=T0;m<=1380;m+=30)g+=`<div class="hl${m%60?' hf':''}" style="top:${(m-T0)/60*HH}px">${m%60?'':`<span>${pad(m/60)}:00</span>`}</div>`;
+ return `<div id="tl" style="height:${(1440-T0)/60*HH}px">${g}${items.map(i=>{const top=(Math.max(i.s,T0)-T0)/60*HH,ht=(Math.min(i.e,1440)-Math.max(i.s,T0))/60*HH,pos=`top:${top}px;height:${ht}px;left:calc(44px + (100% - 48px)*${i.c}/${i.n});width:calc((100% - 48px)/${i.n})`;
+  return i.cls?ccard(i.cls,pos,ht,i.n,k):tcard(i.t,pos,ht,i.n)}).join('')}</div>`}
+const durTxt=d=>d%60?(d>=60?Math.floor(d/60)+' h ':'')+d%60+' min':(d/60)+' h';
+function tcard(t,pos,ht,n){const I=tinfo(t),sz=szOf(ht),tm=hm(t.start)+'–'+hm(t.end);
+ return `<div class="tb tc z-${sz}${sz=='md'||sz=='lg'?' zl':''}${n>1?' nar':''}${stOf(t)=='done'?' dn':''}" data-tk="${t.id}" style="${pos};--h:${I.h};--ch:${I.ch}">${sbtn(t)}<div class="tk-m"><b class="tk-t"><span class="tk-i" aria-hidden="true">${I.ic}</span><span class="t-s" aria-hidden="true">${esc(I.ms)}</span><span class="t-l">${esc(I.main)}</span></b><span class="tk-s"><span class="tg2">${esc(I.tag)}</span>${esc(sline(t,I))}</span></div><span class="tk-act"><button class="ib" aria-label="Editar actividad" onclick="openTE('${t.id}')">✎</button><button class="ib" aria-label="Eliminar actividad" onclick="delTk('${t.id}')">×</button></span><span class="tk-tag">${esc(I.tag)}</span><span class="tk-time"><span class="tx1">${hm(t.start)}</span><span class="tx2">${tm}</span><span class="tx3">${tm} · ${durTxt(t.end-t.start)}</span></span><i class="rz"></i></div>`}
+function ccard(c,pos,ht,n,k){const x=sub(c.sid),ty=ctyOf(c.kind),sz=szOf(ht),tm=hm(c.start)+'–'+hm(c.end),s1=[ty.name,c.room,c.group&&('Gr. '+c.group),c.mod?'cambiada':c.extra?'extra':''].filter(Boolean).join(' · '),ms='CLASE · '+(x?ini(x.name):'')+' · '+ty.name;
+ return `<div class="tb tc cl z-${sz}${sz=='md'||sz=='lg'?' zl':''}${n>1?' nar':''}${c.mod?' md':''}${c.extra?' xt':''}" style="${pos};--h:${x?hue(x):270};--ch:${ty.h}" onclick="openCF('${k}','${c.tid||''}','${c.eid||''}')"><span class="ci" aria-hidden="true">${ty.ic}</span><div class="tk-m"><b class="tk-t"><span class="t-s" aria-hidden="true">${esc(ms)}</span><span class="t-l">${esc(x?x.name:'Clase')}</span></b><span class="tk-s"><span class="tg2">CLASE</span>${esc(s1)}</span></div><span class="tk-tag cls">CLASE</span><span class="tk-time"><span class="tx1">${hm(c.start)}</span><span class="tx2">${tm}</span><span class="tx3">${tm} · ${durTxt(c.end-c.start)}</span></span></div>`}
 /* ---- arrastrar: mover, cambiar duración, objetivos <-> agenda ---- */
 let DG=null;const r15=n=>Math.round(n/15)*15;
 const dgSheet=()=>$('modal').firstElementChild;
@@ -576,36 +627,62 @@ function dayM0(){if(!DAY)return '';const k=DAY,f=isFree(k),v=per(k),cl=classes(k
  <div class="card"><div class="mh" style="margin-bottom:6px"><h3>Horario de clases</h3><button class="add" onclick="newCls('${k}')">+ Clase extra</button></div>${CF&&CF.mode=='day'&&CF.k==k?cfForm():''}${cl.map(crow).join('')||`<p class="mut">${v?'Sin clases: '+esc(v.name):'Sin clases este día.'}</p>`}</div>
  ${f?'<div class="card mut">Día libre: hoy no se estudia ✿</div>':`${AF?`<div class="card">${afForm()}</div>`:''}
  <div class="card" id="obj"><div class="mh" style="margin-bottom:6px"><h3>Objetivos del día</h3><button class="add" onclick="newAF(false)">+ Objetivo</button></div>${S.jobs.filter(j=>j.due==k).map(dcard).join('')+objs.map(ocard).join('')||'<p class="mut">Sin objetivos. Mantén pulsado uno y arrástralo a la agenda cuando tenga hora.</p>'}</div>
- <div class="card"><div class="mh" style="margin-bottom:6px"><h3>Planificación por horas</h3><button class="add" onclick="newAF(true)">+ Actividad</button></div>${tline(k)}</div>`}</div>`}
+ <div class="card"><div class="mh" style="margin-bottom:6px"><h3>Planificación por horas</h3><span class="zm"><button class="add" onclick="zoom(-1)" aria-label="Reducir escala">−</button><button class="add" onclick="zoom(1)" aria-label="Ampliar escala">＋</button></span><button class="add" onclick="newAF(true)">+ Actividad</button></div>${tline(k)}</div>`}</div>`}
 
 /* ================= editar una actividad ================= */
-function openTE(id){const t=S.tasks.find(x=>x.id==id);if(!t)return;const timed=t.start!=null;
- TE={id,o:{date:t.date,kind:t.wid?'work':t.tid?'study':'personal',title:t.title||'',sid:t.sid||'',tid:t.tid||'',type:t.type||'study',wid:t.wid||'',timed,start:timed?t.start:540,end:timed?t.end:540+(t.dur||60)}};render()}
+function openTE(id){const t=S.tasks.find(x=>x.id==id);if(!t)return;const timed=t.start!=null,c=catOf(t);
+ TE={id,o:{date:t.date,mode:t.wid?'job':t.tid?'topic':'free',cat:c.id,title:t.title||'',sid:t.sid||'',tid:t.tid||'',wid:t.wid||'',timed,start:timed?t.start:540,end:timed?t.end:540+(t.dur||60)}};render()}
 const tee=m=>{TE.err=m;render()};
 function teOv(){const o=TE.o,t=S.tasks.find(x=>x.id==TE.id);if(!t)return '';const sl=subsFor(t.date).slice(),x=sub(o.sid),opt=(v,l,s)=>`<option value="${v}"${s?' selected':''}>${l}</option>`;
  if(o.sid&&x&&!sl.some(y=>y.id==o.sid))sl.push(x);
- const sopt=sl.map(y=>opt(y.id,esc(y.name),y.id==o.sid)).join('');
+ const sopt=sl.map(y=>opt(y.id,esc(y.name),y.id==o.sid)).join(''),cl=S.cats.filter(k=>k.mode==o.mode||k.id==o.cat),q=stOf(t),c=catById(o.cat)||FBC;
+ const st=o.mode=='topic'?[['pend','○ Pendiente'],['half','◐ A medias'],['done','✓ Hecho']]:[['pend','○ Pendiente'],['done','✓ Hecho']];
  return `<div class="eov" onclick="if(event.target==this){TE=null;render()}"><div class="esh"><div class="mh" style="margin-bottom:8px"><h3>Editar actividad</h3><button class="arrow" onclick="TE=null;render()" aria-label="Cerrar">×</button></div>
- ${o.kind=='study'?`<div class="row"><select onchange="TE.o.sid=this.value;TE.o.tid='';render()" aria-label="Asignatura">${opt('','Asignatura',!o.sid)}${sopt}</select><select onchange="TE.o.tid=this.value" aria-label="Tema">${opt('','Tema',!o.tid)}${x?x.topics.map(p=>opt(p.id,esc(p.name),p.id==o.tid)).join(''):''}</select><select onchange="TE.o.type=this.value" aria-label="Actividad">${opt('study','Estudiar',o.type!='notes')}${opt('notes','Hacer apuntes',o.type=='notes')}</select></div>`
- :o.kind=='work'?`<div class="row"><select onchange="TE.o.wid=this.value" aria-label="Trabajo">${opt('','Trabajo',!o.wid)}${S.jobs.map(j=>opt(j.id,esc(j.name),j.id==o.wid)).join('')}</select><input class="nm" placeholder="Qué voy a hacer" value="${esc(o.title)}" oninput="TE.o.title=this.value" aria-label="Nombre"><input type="date" value="${o.date}" onchange="TE.o.date=this.value" aria-label="Día de la sesión"></div>`
- :`<div class="row"><input class="nm" placeholder="Nombre de la actividad" value="${esc(o.title)}" oninput="TE.o.title=this.value" aria-label="Nombre"><select onchange="TE.o.sid=this.value" aria-label="Asignatura (opcional)">${opt('','Sin asignatura',!o.sid)}${sopt}</select></div>`}
+ <div class="row"><select onchange="TE.o.cat=this.value;render()" aria-label="Categoría">${cl.map(k=>opt(k.id,esc(k.ic+' '+k.name),k.id==o.cat)).join('')}</select><button class="add" onclick="MG='cats';render()" aria-label="Gestionar categorías">⚙</button></div>
+ ${o.mode=='topic'?`<div class="row" style="margin-top:6px"><select onchange="TE.o.sid=this.value;TE.o.tid='';render()" aria-label="Asignatura">${opt('','Asignatura',!o.sid)}${sopt}</select><select onchange="TE.o.tid=this.value" aria-label="Tema">${opt('','Tema',!o.tid)}${x?x.topics.map(p=>opt(p.id,esc(p.name),p.id==o.tid)).join(''):''}</select></div>`
+ :o.mode=='job'?`<div class="row" style="margin-top:6px"><select onchange="TE.o.wid=this.value" aria-label="Trabajo">${opt('','Trabajo',!o.wid)}${S.jobs.map(j=>opt(j.id,esc(j.name),j.id==o.wid)).join('')}</select><input class="nm" placeholder="Qué voy a hacer" value="${esc(o.title)}" oninput="TE.o.title=this.value" aria-label="Nombre"><input type="date" value="${o.date}" onchange="TE.o.date=this.value" aria-label="Día de la sesión"></div>`
+ :`<div class="row" style="margin-top:6px"><input class="nm" placeholder="${esc(c.name)}" value="${esc(o.title)}" oninput="TE.o.title=this.value" aria-label="Nombre"><select onchange="TE.o.sid=this.value" aria-label="Asignatura (opcional)">${opt('','Sin asignatura',!o.sid)}${sopt}</select></div>`}
  <div class="row" style="margin-top:8px"><select onchange="TE.o.timed=this.value=='1';render()" aria-label="Horario">${opt('1','Con hora',o.timed)}${opt('0','Sin hora (objetivo)',!o.timed)}</select>${o.timed?`<input type="time" value="${hm(o.start)}" onchange="{const d=TE.o.end-TE.o.start;TE.o.start=mm(this.value);TE.o.end=Math.min(1440,TE.o.start+d);render()}" aria-label="Inicio"><span class="mut">a</span><input type="time" value="${hm(o.end)}" oninput="TE.o.end=mm(this.value)" aria-label="Fin">`:''}</div>
- ${o.timed?`<div class="row" style="margin-top:8px;gap:6px"><span class="mut">Duración</span>${[30,60,90,120,180,240,300,480].map(d=>`<button class="add" onclick="TE.o.end=Math.min(1440,TE.o.start+${d});render()">${d<60?d+' min':String(d/60).replace('.',',')+' h'}</button>`).join('')}</div>`:''}
+ ${o.timed?`<div class="row" style="margin-top:8px;gap:6px"><span class="mut">Duración</span>${[15,30,60,90,120,180,240,300,480].map(d=>`<button class="add" onclick="TE.o.end=Math.min(1440,TE.o.start+${d});render()">${d<60?d+' min':String(d/60).replace('.',',')+' h'}</button>`).join('')}</div>`:''}
+ <div class="row" style="margin-top:8px;gap:6px"><span class="mut">Estado</span>${st.map(a=>`<button class="stb2 ${a[0]}${q==a[0]?' on':''}" onclick="go(()=>setS('${t.id}','${a[0]}'))">${a[1]}</button>`).join('')}</div>
  ${TE.err?`<p class="mut">${TE.err}</p>`:''}
  <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTE()">Guardar</button><button class="btn ghost" onclick="TE=null;render()">Cancelar</button><button class="add dng" onclick="go(()=>{S.tasks=S.tasks.filter(z=>z.id!='${t.id}');TE=null})">Eliminar</button></div></div></div>`}
-function saveTE(){const o=TE.o,t=S.tasks.find(x=>x.id==TE.id);if(!t)return;
- if(o.kind=='study'){if(!o.sid||!o.tid)return tee('Elige asignatura y tema.');if(S.tasks.some(x=>x.id!=t.id&&x.date==t.date&&x.sid==o.sid&&x.tid==o.tid&&x.type==o.type))return tee('Esa tarea ya está en este día.')}
- else if(o.kind=='work'){if(!o.wid)return tee('Elige un trabajo.')}
- else if(!(o.title||'').trim())return tee('Escribe un nombre.');
+function saveTE(){const o=TE.o,t=S.tasks.find(x=>x.id==TE.id);if(!t)return;const c=catById(o.cat);
+ if(o.mode=='topic'){if(!o.sid||!o.tid)return tee('Elige asignatura y tema.');if(S.tasks.some(x=>x.id!=t.id&&x.date==t.date&&x.sid==o.sid&&x.tid==o.tid&&x.type==o.cat))return tee('Esa actividad ya está en este día.')}
+ else if(o.mode=='job'){if(!o.wid)return tee('Elige un trabajo.')}
  if(o.timed&&o.end<=o.start)return tee('La hora de fin debe ser posterior a la de inicio.');
- go(()=>{if(o.kind=='study'){t.sid=o.sid;t.tid=o.tid;t.type=o.type}else if(o.kind=='work'){t.wid=o.wid;t.title=(o.title||'').trim()||'Sesión de trabajo';if(o.date)t.date=o.date}else{t.title=o.title.trim();if(o.sid)t.sid=o.sid;else delete t.sid}
+ go(()=>{t.cat=o.cat;if(o.mode=='topic'){t.sid=o.sid;t.tid=o.tid;t.type=o.cat}else if(o.mode=='job'){t.wid=o.wid;t.title=(o.title||'').trim()||'Sesión de trabajo';if(o.date)t.date=o.date}else{t.title=(o.title||'').trim()||(c?c.name:'Actividad');if(o.sid)t.sid=o.sid;else delete t.sid}
   if(o.timed){t.start=o.start;t.end=o.end;delete t.dur}else if(t.start!=null){t.dur=t.end-t.start;delete t.start;delete t.end}
   TE=null})}
 
+/* ================= gestor de categorías y tipos de clase ================= */
+const LOCK=['study','notes','review','work'],MODES={topic:'Con asignatura y tema',job:'Vinculada a un trabajo',free:'Libre (título propio)'};
+const mgList=()=>MG=='cats'?S.cats:S.ctypes,mgItem=id=>mgList().find(c=>c.id==id);
+const mgUse=id=>MG=='cats'?S.tasks.filter(t=>t.cat==id).length:tplAll().filter(x=>x.kind==id).length+S.cls.filter(x=>x.kind==id).length;
+const mgAdd=()=>go(()=>{const L=mgList();L.push(MG=='cats'?{id:'c'+uid(),name:'Nueva categoría',h:CH[L.length%CH.length],ic:'★',mode:'free'}:{id:'ct'+uid(),name:'Nuevo tipo',h:CH[L.length%CH.length],ic:'▣'})});
+function mgDel(id){if(MGDEL!=id){MGDEL=id;return render()}go(()=>{const L=mgList();if(L.length>1&&!(MG=='cats'&&LOCK.includes(id))){L.splice(L.findIndex(c=>c.id==id),1)}MGDEL=null})}
+function mgOv(){const cats=MG=='cats',L=mgList();
+ return `<div class="eov" onclick="if(event.target==this){MG=null;MGDEL=null;render()}"><div class="esh"><div class="mh" style="margin-bottom:6px"><h3>${cats?'Categorías de actividades':'Tipos de clase'}</h3><button class="arrow" onclick="MG=null;MGDEL=null;render()" aria-label="Cerrar">×</button></div>
+ <p class="mut" style="margin:0 0 8px">${cats?'Crea las que quieras. Aparecen al añadir objetivos y actividades por horas.':'Crea los tipos que necesites. Se guardan para todos tus cursos y horarios.'}</p>
+ ${L.map(c=>{const u=mgUse(c.id),lock=cats&&LOCK.includes(c.id);return `<div class="mi" style="--ch:${c.h}"><div class="row" style="flex-wrap:nowrap;gap:8px"><span class="mic">${c.ic}</span><input class="nm" value="${esc(c.name)}" oninput="mgItem('${c.id}').name=this.value;save()" onchange="render()" aria-label="Nombre"><button class="add dng" ${lock||L.length<2?'disabled style="opacity:.4"':''} onclick="mgDel('${c.id}')">${MGDEL==c.id?'¿Seguro?':'Eliminar'}</button></div>
+ <div class="sws">${CH.map(h=>`<button class="sw${c.h==h?' on':''}" style="--h:${h}" aria-label="Color" onclick="go(()=>mgItem('${c.id}').h=${h})"></button>`).join('')}</div>
+ <div class="ics">${ICONS.map(i=>`<button class="ico${c.ic==i?' on':''}" aria-label="Icono ${i}" onclick="go(()=>mgItem('${c.id}').ic='${i}')">${i}</button>`).join('')}</div>
+ ${cats?(u||lock?`<p class="mut" style="margin:0">${MODES[c.mode]}${lock?' · categoría base (no se elimina)':''}${u?' · '+u+' actividades la usan':''}</p>`:`<select onchange="go(()=>mgItem('${c.id}').mode=this.value)" aria-label="Cómo se rellena">${Object.keys(MODES).map(m=>`<option value="${m}"${c.mode==m?' selected':''}>${MODES[m]}</option>`).join('')}</select>`):(u?`<p class="mut" style="margin:0">${u} clases lo usan</p>`:'')}</div>`}).join('')}
+ <button class="btn" onclick="mgAdd()">+ ${cats?'Nueva categoría':'Nuevo tipo de clase'}</button></div></div>`}
+
+/* ================= consulta de actividades por categoría ================= */
+function goDay(k){V='cal';M=new Date(+k.slice(0,4),+k.slice(5,7)-1,1);openDay(k)}
+function cview(){const L=S.tasks.filter(t=>(FC=='all'||catOf(t).id==FC)&&(!FS||t.sid==FS)).sort((a,b)=>b.date.localeCompare(a.date)||(b.start==null?-1:b.start)-(a.start==null?-1:a.start)),d=L.filter(isDone).length;
+ return `<div class="card"><h3>Actividades por categoría</h3><div class="chips"><button class="chip${FC=='all'?' on':''}" style="--h:300" onclick="FC='all';render()">Todas</button>${S.cats.map(c=>`<button class="chip${FC==c.id?' on':''}" style="--h:${c.h}" onclick="FC='${c.id}';render()">${esc(c.ic+' '+c.name)}</button>`).join('')}</div>
+ <div class="row" style="margin-bottom:6px"><select onchange="FS=this.value;render()" aria-label="Asignatura"><option value="">Todas las asignaturas</option>${S.subjects.map(x=>`<option value="${x.id}"${x.id==FS?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+ <p class="mut">${L.length} actividades · ${d} hechas${L.length>60?' · se muestran las 60 más recientes':''}</p>
+ ${L.slice(0,60).map(t=>{const I=tinfo(t),q=stOf(t);return `<div class="gr2" style="--h:${I.h};cursor:pointer" onclick="goDay('${t.date}')"><span class="gn"><b>${fdate(t.date,{day:'numeric',month:'short'})}</b> · ${esc(I.ic+' '+I.main)}${I.s1?' · '+esc(I.s1):''}${t.start!=null?' · '+hm(t.start):''}</span><em class="st ${q=='done'?'ok':q=='half'?'proc':'pend'}">${q=='done'?'Hecha':q=='half'?'A medias':'Pendiente'}</em></div>`}).join('')||'<p class="mut">No hay actividades con ese filtro.</p>'}</div>`}
+const perSection=()=>`<div class="card"><h3>Personalización</h3><p class="mut">Categorías de actividades y tipos de clase a tu manera.</p><div class="row"><button class="btn ghost" onclick="MG='cats';render()">Categorías de actividades</button><button class="btn ghost" onclick="MG='ct';render()">Tipos de clase</button></div></div>`
+
 /* ================= horario (pestaña) ================= */
-function trow(x){const y=sub(x.sid);return `<div class="cr" style="--h:${y?hue(y):270}" onclick="editTpl('${x.id}')"><b>${hm(x.start)}–${hm(x.end)}</b><span class="cn">${esc(y?y.name:'Clase')}</span><small>${[x.room,x.kind,x.group&&('Gr. '+x.group),x.prof].filter(Boolean).map(esc).join(' · ')}</small></div>`}
+function trow(x){const y=sub(x.sid);return `<div class="cr" style="--h:${y?hue(y):270}" onclick="editTpl('${x.id}')"><b>${hm(x.start)}–${hm(x.end)}</b><span class="cn">${esc(y?y.name:'Clase')}</span><small>${[x.room,ctn(x.kind),x.group&&('Gr. '+x.group),x.prof].filter(Boolean).map(esc).join(' · ')}</small></div>`}
 function cdesc(e){const x=e.tid&&tplAll().find(z=>z.id==e.tid);if(!e.tid)return `Extra: ${sn(e.sid)} ${hm(e.start)}–${hm(e.end)}${e.room?' · '+e.room:''}`;if(!x)return '—';
- const base=`${sn(x.sid)} ${hm(x.start)}–${hm(x.end)}`;if(e.cancel)return `Cancelada: ${base}`;const L={sid:'asignatura',start:'inicio',end:'fin',room:'aula',prof:'profesor',kind:'tipo',group:'grupo'},V=(f,v)=>f=='sid'?sn(v):f=='start'||f=='end'?hm(v):(v||'—');
+ const base=`${sn(x.sid)} ${hm(x.start)}–${hm(x.end)}`;if(e.cancel)return `Cancelada: ${base}`;const L={sid:'asignatura',start:'inicio',end:'fin',room:'aula',prof:'profesor',kind:'tipo',group:'grupo'},V=(f,v)=>f=='sid'?sn(v):f=='kind'?ctn(v):f=='start'||f=='end'?hm(v):(v||'—');
  return base+': '+TF.filter(f=>e[f]!==undefined&&String(e[f])!==String(x[f]==null?'':x[f])).map(f=>`${L[f]} ${V(f,x[f])} → ${V(f,e[f])}`).join(', ')}
 function hor(){const sb=[['sem','Semana'],['tpl','Horario habitual'],['cam','Cambios'],['cal','Calendario académico']];
  let h=ctxBar()+`<div class="chips">${sb.map(a=>`<button class="chip${HS==a[0]?' on':''}" style="--h:300" onclick="HS='${a[0]}';CF=null;render()">${a[1]}</button>`).join('')}</div>`;
@@ -669,11 +746,11 @@ function tra(){const L=S.jobs.slice().sort((a,b)=>(a.due||'9').localeCompare(b.d
   return `<div class="jr" style="--h:${x?hue(x):270}"><div class="jh" onclick="JB=${open?'null':`'${j.id}'`};JDEL=null;render()"><span class="ini">${x?esc(ini(x.name)):'—'}</span><div class="xm"><b>${esc(j.name)}</b><small>${j.due?fdate(j.due,{day:'numeric',month:'short'})+(late?' · vencido':l==0?' · hoy':l>0?' · faltan '+l+(l==1?' día':' días'):''):'Sin fecha'} · ${esc(j.kind||'')}${ss.length?' · '+sd+'/'+ss.length+' sesiones':''}</small></div><span class="pri ${j.prio||'media'}">${PRI[j.prio||'media']}</span><em class="st ${j.st}">${JST[j.st]}</em></div>${open?ficha(j):''}</div>`}).join('')||'<p class="mut">Aún no hay trabajos. Pulsa “+ Nuevo trabajo”.</p>')}
 
 function render(){
- const cs=document.querySelector('.chips'),csl=cs?cs.scrollLeft:0;const sc=$('modal').firstElementChild?$('modal').firstElementChild.scrollTop:0;
+ const cs=document.querySelector('.chips'),csl=cs?cs.scrollLeft:0,mgs=$('mg').firstElementChild?$('mg').firstElementChild.firstElementChild.scrollTop:0;const sc=$('modal').firstElementChild?$('modal').firstElementChild.scrollTop:0;
  ['cal','sub','hor','tra','pro','acc'].forEach(v=>$('n-'+v).classList.toggle('on',V==v));
  $('app').innerHTML=!READY?'<p class="mut">Cargando…</p>':!USER?auth():({cal,sub:subs,hor,tra,pro,acc})[V]();
  {const nb=$('n-'+V);if(nb)nb.parentNode.scrollLeft=nb.offsetLeft-24}
- $('modal').innerHTML=dayM();if($('modal').firstElementChild)$('modal').firstElementChild.scrollTop=sc;const c2=document.querySelector('.chips');if(c2)c2.scrollLeft=csl}
+ $('modal').innerHTML=dayM();if($('modal').firstElementChild)$('modal').firstElementChild.scrollTop=sc;const c2=document.querySelector('.chips');if(c2)c2.scrollLeft=csl;$('mg').innerHTML=MG?mgOv():'';if(MG)$('mg').firstElementChild.firstElementChild.scrollTop=mgs}
 render();
 (async()=>{try{const r=await SB.auth.getSession();USER=r.data.session?r.data.session.user:null}catch(e){}READY=true;render();if(USER)pull()})();
 </script>
